@@ -3307,6 +3307,8 @@
 	"spark_pool": "ガチャ",
 	"spark_pool_all": "すべて",
 	"spark_pool_collab": "コラボ",
+	"spark_show_settings": "ガチャ・シーズン・回数を表示",
+	"spark_hide_settings": "ガチャ・シーズン・回数を隠す",
 	"spark_season": "シーズン",
 	"spark_season_none": "なし",
 	"spark_pool_name_collab": "コラボガチャ",
