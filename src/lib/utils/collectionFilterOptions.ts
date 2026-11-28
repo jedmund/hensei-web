@@ -31,7 +31,8 @@ export const COLLECTION_FILTER_KEYS: CollectionFilterKey[] = [
 	'series',
 	'race',
 	'proficiency',
-	'gender'
+	'gender',
+	'perpetuity'
 ]
 
 /** Maximum number of filters visible in the main row before overflow into "More" */
@@ -46,7 +47,9 @@ export const DEFAULT_FILTERS_BY_ENTITY: Record<CollectionEntityType, CollectionF
 		series: true,
 		race: true,
 		proficiency: true,
-		gender: true
+		gender: true,
+		// Owned characters only, so pages that list them turn it on
+		perpetuity: false
 	},
 	weapon: {
 		element: true,
@@ -55,7 +58,8 @@ export const DEFAULT_FILTERS_BY_ENTITY: Record<CollectionEntityType, CollectionF
 		series: true, // Weapon series
 		race: false,
 		proficiency: true, // Weapon type
-		gender: false
+		gender: false,
+		perpetuity: false
 	},
 	summon: {
 		element: true,
@@ -64,7 +68,8 @@ export const DEFAULT_FILTERS_BY_ENTITY: Record<CollectionEntityType, CollectionF
 		series: true,
 		race: false,
 		proficiency: false,
-		gender: false
+		gender: false,
+		perpetuity: false
 	}
 }
 
@@ -77,7 +82,16 @@ export function resolveFilterVisibility(
 }
 
 export function emptyCollectionFilterState(): CollectionFilterState {
-	return { element: [], rarity: [], season: [], series: [], race: [], proficiency: [], gender: [] }
+	return {
+		element: [],
+		rarity: [],
+		season: [],
+		series: [],
+		race: [],
+		proficiency: [],
+		gender: [],
+		perpetuity: []
+	}
 }
 
 /** Sort options; summons have no weapon type, so no proficiency sorts */
@@ -125,6 +139,14 @@ export function getRaceFilterOptions(): CollectionFilterOption[] {
 export const GENDER_OPTIONS: CollectionFilterOption[] = Object.entries(GENDER_LABELS)
 	.filter(([value]) => Number(value) !== 0)
 	.map(([value, label]) => ({ value: Number(value), label }))
+
+/** Ringed or not; picking both matches every character */
+export function getPerpetuityFilterOptions(): CollectionFilterOption[] {
+	return [
+		{ value: 1, label: m.filter_perpetuity_ringed() },
+		{ value: 0, label: m.filter_perpetuity_unringed() }
+	]
+}
 
 interface SeriesListItem {
 	id: string

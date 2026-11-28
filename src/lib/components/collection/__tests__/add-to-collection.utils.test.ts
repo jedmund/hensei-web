@@ -26,7 +26,8 @@ const emptyFilters: CollectionFilterState = {
 	series: [],
 	race: [],
 	proficiency: [],
-	gender: []
+	gender: [],
+	perpetuity: []
 }
 
 describe('buildAddToCollectionFilters', () => {

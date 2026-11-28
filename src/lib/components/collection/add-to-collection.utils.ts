@@ -32,7 +32,9 @@ export function entityNames(entityType: AddToCollectionEntityType): EntityNames 
  * Search filters for the modal. Empty selections are left out so they don't
  * end up in the query key; only UUID (string) series filters are sent.
  */
-export function buildAddToCollectionFilters(filters: CollectionFilterState): SearchFilters {
+export function buildAddToCollectionFilters(
+	filters: Omit<CollectionFilterState, 'perpetuity'>
+): SearchFilters {
 	const series = filters.series.filter((s): s is string => typeof s === 'string')
 	return {
 		element: nonEmpty(filters.element),

@@ -24,7 +24,8 @@ function emptyFilters(): CollectionFilterState {
 		season: [],
 		series: [],
 		race: [],
-		gender: []
+		gender: [],
+		perpetuity: []
 	}
 }
 
