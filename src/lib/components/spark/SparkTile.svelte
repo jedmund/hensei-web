@@ -14,6 +14,7 @@
 	} from '$lib/utils/gacha'
 	import type { CatalogueItem } from '$lib/types/gacha'
 	import { getElementTypeKey } from '$lib/utils/element'
+	import { touchQuery } from '$lib/utils/viewport.svelte'
 
 	interface Props {
 		item: CatalogueItem
@@ -39,6 +40,9 @@
 		tooltip,
 		tooltipDetail
 	}: Props = $props()
+
+	// Touch screens can't hover, and a tap would open the tooltip over the art
+	const touch = touchQuery()
 
 	// The sparked mark takes the item's element, like elemental buttons
 	const element = $derived(getElementTypeKey(item.element))
@@ -80,7 +84,7 @@
 	</div>
 {/snippet}
 
-{#if tooltip}
+{#if tooltip && !touch.current}
 	<Tooltip content={tooltip} class="spark-tile-tooltip">
 		{#snippet body()}
 			<span class="tooltip-name">{tooltip}</span>

@@ -3280,6 +3280,7 @@
 	"spark_mark_sparked": "天井にする",
 	"spark_unmark_sparked": "天井を解除",
 	"spark_remove": "削除",
+	"spark_move_to": "{column}に移動",
 	"spark_clear": "クリア",
 	"spark_column_full": "これ以上追加できません",
 	"spark_copy_image": "画像をコピー",

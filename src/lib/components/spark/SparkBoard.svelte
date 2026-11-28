@@ -12,7 +12,7 @@
 	import StatTile from '$lib/components/ui/StatTile.svelte'
 	import { m } from '$lib/paraglide/messages'
 	import { gachaItemName } from '$lib/utils/gacha'
-	import { mobileQuery } from '$lib/utils/viewport.svelte'
+	import { mobileQuery, touchQuery } from '$lib/utils/viewport.svelte'
 	import {
 		isSparked,
 		SPARK_COLUMNS,
@@ -37,11 +37,13 @@
 		tile: Snippet<[SparkBoardTile]>
 		/** An empty slot was clicked, to add to its section */
 		onSlotClick: (column: SparkColumn) => void
-		/** Shown along the bottom of the card, e.g. the spark's settings */
+		/** The spark's settings: below the sections, or above them on phones */
+		settings?: Snippet
+		/** Shown along the bottom of the card, e.g. the spark's actions */
 		footer?: Snippet
 	}
 
-	let { data, tile, onSlotClick, footer }: Props = $props()
+	let { data, tile, onSlotClick, settings, footer }: Props = $props()
 
 	const rateUps = $derived(new Set(data.rateUps))
 
@@ -49,16 +51,22 @@
 
 	// Each section is a grid of slots: its tiles, then empty slots to drop into
 	const stacked = mobileQuery('(max-width: 640px)')
+	// No dragging on touch screens: a tile that holds the page still for a
+	// long press stops the page scrolling. The tile's menu moves it instead.
+	const touch = touchQuery()
+	// Stacked on phones, a section has the width for three across, as the
+	// picker shows them
+	const perRow = $derived(stacked.current ? 3 : TILES_PER_ROW)
 	// Rows each section shows: enough for its tiles and one free slot, at least
 	// the minimum. Side by side, every section matches the fullest one, so they
-	// grow together; stacked on phones, each keeps its own.
-	const minRows = $derived(stacked.current ? 2 : 4)
-	const rowsFor = (filled: number) => Math.max(Math.ceil((filled + 1) / TILES_PER_ROW), minRows)
+	// grow together; stacked on phones, each keeps its own and starts at one.
+	const minRows = $derived(stacked.current ? 1 : 4)
+	const rowsFor = (filled: number) => Math.max(Math.ceil((filled + 1) / perRow), minRows)
 	const sharedRows = $derived(
 		Math.max(...SPARK_COLUMNS.map((column) => rowsFor(data.columns[column].length)))
 	)
 	const emptySlots = (filled: number) =>
-		(stacked.current ? rowsFor(filled) : sharedRows) * TILES_PER_ROW - filled
+		(stacked.current ? rowsFor(filled) : sharedRows) * perRow - filled
 
 	const dragged = (column: SparkColumn, index: number, item: CatalogueItem): SparkDragItem => ({
 		id: `${column}:${index}`,
@@ -66,7 +74,7 @@
 	})
 </script>
 
-<div class="spark-board" style:--per-row={TILES_PER_ROW}>
+<div class="spark-board" style:--per-row={perRow}>
 	<!-- The tallies the gacha simulator shows for a draw -->
 	<div class="stats">
 		<StatTile label={m.spark_draws()} value={count(data.draws)} />
@@ -96,7 +104,13 @@
 						{/snippet}
 						<li>
 							<DropZone container={column} position={index} {type} item={entry}>
-								<DraggableItem item={entry} container={column} position={index} {type}>
+								<DraggableItem
+									item={entry}
+									container={column}
+									position={index}
+									{type}
+									canDrag={!touch.current}
+								>
 									{@render tile({ column, index, item, sparked, art })}
 								</DraggableItem>
 							</DropZone>
@@ -122,6 +136,9 @@
 			</section>
 		{/each}
 	</div>
+	{#if settings}
+		<div class="settings">{@render settings()}</div>
+	{/if}
 	{@render footer?.()}
 </div>
 
@@ -145,6 +162,18 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: $unit;
+	}
+
+	// Set apart from the slots above it. Phones have the sections stacked,
+	// a long scroll, so the settings move to the top of the card (by order,
+	// so the server's markup is the same for every width).
+	.settings {
+		margin-top: $unit-2x;
+
+		@media (max-width: 640px) {
+			order: -1;
+			margin-top: 0;
+		}
 	}
 
 	// Three sections side by side; stacked where three would be too narrow

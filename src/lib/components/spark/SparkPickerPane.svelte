@@ -25,6 +25,7 @@
 	} from '$lib/utils/gacha'
 	import { inPool, releasedBy } from '$lib/features/spark/pools'
 	import type { CatalogueItem } from '$lib/types/gacha'
+	import { touchQuery } from '$lib/utils/viewport.svelte'
 
 	interface Props {
 		/** The catalogue, read when it's needed, since it can still be loading */
@@ -59,6 +60,11 @@
 	// Weapons are the characters' weapons, shown as the weapon's own art; the
 	// spark records the character either way
 	const dragItem = (item: CatalogueItem): SparkDragItem => ({ id: item.identity, item })
+
+	// No dragging on touch screens, where a tap adds: a draggable tile holds
+	// the page still for its long press, so a swipe that starts on one
+	// wouldn't scroll the results
+	const touch = touchQuery()
 
 	type Tab = 'character' | 'weapon' | 'summon'
 	// svelte-ignore state_referenced_locally
@@ -240,6 +246,7 @@
 							container={SPARK_PICKER}
 							position={index}
 							type={itemDragType(item)}
+							canDrag={!touch.current}
 						>
 							<button
 								type="button"

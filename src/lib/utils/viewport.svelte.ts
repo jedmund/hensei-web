@@ -21,3 +21,16 @@ export const MOBILE_QUERY = '(max-width: 768px)'
 export function mobileQuery(query: string = MOBILE_QUERY): MediaQuery {
 	return new MediaQuery(query, page.data?.isMobileHint === true)
 }
+
+/** Touch screens: no hover, a finger to point with */
+export const TOUCH_QUERY = '(hover: none) and (pointer: coarse)'
+
+/**
+ * A `MediaQuery` for a touch screen, where hovers (tooltips) and drags that
+ * hold the page still get in the way. Phones (from the request's hint) count
+ * as touch during SSR. Call it during component initialization, like
+ * `mobileQuery`.
+ */
+export function touchQuery(): MediaQuery {
+	return mobileQuery(TOUCH_QUERY)
+}
