@@ -483,20 +483,6 @@
 					locale={getLocale()}
 					contained
 				/>
-				<!-- Phones only: folds the pool, season and draws below -->
-				<span class="settings-toggle">
-					<Button
-						variant="ghost"
-						size="small"
-						iconOnly
-						icon={settingsOpen ? 'chevron-up' : 'chevron-down'}
-						aria-label={settingsOpen ? m.spark_hide_settings() : m.spark_show_settings()}
-						aria-expanded={settingsOpen}
-						aria-controls="spark-settings"
-						type="button"
-						onclick={() => (settingsOpen = !settingsOpen)}
-					/>
-				</span>
 			</div>
 			<div class="rate-ups">
 				<span class="field-label">{m.spark_rate_ups()}</span>
@@ -521,6 +507,21 @@
 					<span class="none">{m.spark_rate_ups_none()}</span>
 				{/if}
 			</div>
+		</div>
+		<!-- Phones only: folds the pool, season and draws below -->
+		<div class="settings-toggle">
+			<Button
+				variant="secondary"
+				size="small"
+				fullWidth
+				rightIcon={settingsOpen ? 'chevron-up' : 'chevron-down'}
+				aria-expanded={settingsOpen}
+				aria-controls="spark-settings"
+				type="button"
+				onclick={() => (settingsOpen = !settingsOpen)}
+			>
+				{settingsOpen ? m.spark_hide_settings() : m.spark_show_settings()}
+			</Button>
 		</div>
 		<div class="settings" class:folded={!settingsOpen} id="spark-settings">
 			<div class="pool">
@@ -696,28 +697,18 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		// The date picker sizes itself; make it fill its column, beside the
-		// settings toggle on phones
-		.date {
-			display: flex;
-			align-items: flex-end;
-			gap: $unit;
-		}
-
-		:global(.date > :first-child) {
-			flex: 1;
-			min-width: 0;
+		// The date picker sizes itself; make it fill its column
+		:global(.date > *) {
+			width: 100%;
 		}
 	}
 
-	// Level with the date field; only phones fold the settings
+	// A row of its own under the rate-ups; only phones fold the settings
 	.settings-toggle {
 		display: none;
 
 		@media (max-width: 640px) {
-			display: flex;
-			align-items: center;
-			height: calc($unit * 5.5);
+			display: block;
 		}
 	}
 
