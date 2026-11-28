@@ -140,7 +140,8 @@ describe('AddToCollectionState', () => {
 				series: [1, 'uuid'],
 				race: [],
 				proficiency: [],
-				gender: []
+				gender: [],
+				perpetuity: []
 			})
 			expect(state.filters.element).toEqual([2])
 			expect(state.filters.series).toEqual(['uuid'])

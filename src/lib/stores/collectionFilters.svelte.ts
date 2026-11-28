@@ -14,6 +14,7 @@ interface CharacterFilters {
 	race: number[]
 	proficiency: number[]
 	gender: number[]
+	perpetuity: number[]
 }
 
 interface WeaponFilters {
@@ -60,7 +61,8 @@ export const COLLECTION_FILTER_DEFAULTS: EntityFilters = {
 		series: [],
 		race: [],
 		proficiency: [],
-		gender: []
+		gender: [],
+		perpetuity: []
 	},
 	weapons: { element: [], rarity: [3], proficiency: [], series: [] },
 	summons: { element: [], rarity: [3], series: [] },

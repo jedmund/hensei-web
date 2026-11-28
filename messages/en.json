@@ -1352,6 +1352,8 @@
 	"filter_race": "Race",
 	"filter_proficiency": "Proficiency",
 	"filter_gender": "Gender",
+	"filter_perpetuity_ringed": "With ring",
+	"filter_perpetuity_unringed": "Without ring",
 	"filter_more": "More",
 	"filter_all": "All",
 	"filter_battle": "Battle",

@@ -18,6 +18,7 @@
 		emptyCollectionFilterState,
 		getCollectionSortOptions,
 		getElementFilterOptions,
+		getPerpetuityFilterOptions,
 		getRaceFilterOptions,
 		resolveFilterVisibility,
 		seriesToOptions,
@@ -45,6 +46,7 @@
 		raceFilters?: number[]
 		proficiencyFilters?: number[]
 		genderFilters?: number[]
+		perpetuityFilters?: number[]
 		sortBy?: CollectionSortKey
 		onFiltersChange?: (filters: CollectionFilterState) => void
 		onSortChange?: (sort: CollectionSortKey) => void
@@ -75,6 +77,7 @@
 		raceFilters = $bindable([]),
 		proficiencyFilters = $bindable([]),
 		genderFilters = $bindable([]),
+		perpetuityFilters = $bindable([]),
 		sortBy = $bindable<CollectionSortKey>('name_asc'),
 		onFiltersChange,
 		onSortChange,
@@ -95,6 +98,7 @@
 	const elements = getElementFilterOptions()
 	const proficiencies = getWeaponProficiencyOptions()
 	const races = getRaceFilterOptions()
+	const perpetuityOptions = getPerpetuityFilterOptions()
 
 	// Series lists from the API, fetched only for the current entity type
 	const weaponSeriesQuery = createQuery(() => ({
@@ -126,7 +130,8 @@
 		series: seriesFilters,
 		race: raceFilters,
 		proficiency: proficiencyFilters,
-		gender: genderFilters
+		gender: genderFilters,
+		perpetuity: perpetuityFilters
 	})
 
 	function assignFilters(next: CollectionFilterState) {
@@ -137,6 +142,7 @@
 		raceFilters = next.race
 		proficiencyFilters = next.proficiency
 		genderFilters = next.gender
+		perpetuityFilters = next.perpetuity
 	}
 
 	function setFilter(key: CollectionFilterKey, value: (number | string)[]) {
@@ -189,7 +195,8 @@
 		series: seriesOptions,
 		race: races,
 		proficiency: proficiencies,
-		gender: GENDER_OPTIONS
+		gender: GENDER_OPTIONS,
+		perpetuity: perpetuityOptions
 	})
 
 	const placeholders = $derived<Record<CollectionFilterKey, string>>({
@@ -199,7 +206,8 @@
 		series: m.filter_series(),
 		race: m.filter_race(),
 		proficiency: m.filter_proficiency(),
-		gender: m.filter_gender()
+		gender: m.filter_gender(),
+		perpetuity: m.label_perpetuity_ring()
 	})
 
 	const filterConfigs = $derived<CollectionFilterConfig[]>(

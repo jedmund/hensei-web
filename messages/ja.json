@@ -1289,6 +1289,8 @@
 	"filter_race": "種族",
 	"filter_proficiency": "得意武器",
 	"filter_gender": "性別",
+	"filter_perpetuity_ringed": "指輪あり",
+	"filter_perpetuity_unringed": "指輪なし",
 	"filter_more": "その他",
 	"filter_all": "すべて",
 	"filter_battle": "バトル",
