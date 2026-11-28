@@ -38,8 +38,8 @@
 		 * dropdown imperatively (e.g. after the selection hits a cap). */
 		open?: boolean
 		/**
-		 * Just the first selected option's image and a chevron (with a count
-		 * when there are more), for a tight row; the menu is unchanged. The
+		 * Just the selected options' images (up to three, then a count) and a
+		 * chevron, for a tight row; the menu is unchanged. The
 		 * placeholder becomes the trigger's label.
 		 */
 		compact?: boolean
@@ -92,6 +92,13 @@
 		value.length > 0 ? options.find((opt) => opt.value === value[0]) : undefined
 	)
 
+	// A compact trigger shows this many selected images, then a count
+	const COMPACT_IMAGES = 3
+	// In the menu's order, whatever order they were picked in
+	const selectedImages = $derived(
+		options.filter((opt) => value.includes(opt.value) && opt.image).map((opt) => opt.image ?? '')
+	)
+
 	// Get selected labels for display
 	const selectedLabels = $derived.by(() => {
 		if (value.length === 0) return null
@@ -140,12 +147,12 @@
 		aria-label={compact ? (selectedLabels ?? placeholder) : undefined}
 	>
 		{#if compact}
-			{@const image = firstSelectedOption?.image ?? placeholderImage}
-			{#if image}
+			{@const images = selectedImages.length > 0 ? selectedImages : [placeholderImage ?? '']}
+			{#each images.slice(0, COMPACT_IMAGES).filter(Boolean) as image, index (index)}
 				<img src={image} alt="" class="trigger-image" />
-			{/if}
-			{#if value.length > 1}
-				<span class="more">+{value.length - 1}</span>
+			{/each}
+			{#if value.length > COMPACT_IMAGES}
+				<span class="more">+{value.length - COMPACT_IMAGES}</span>
 			{/if}
 		{:else if !displayText}
 			{#if firstSelectedOption?.imageBackground}
