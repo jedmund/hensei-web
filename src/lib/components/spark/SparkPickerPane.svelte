@@ -211,23 +211,24 @@
 			<Segment value="weapon">{m.collection_tab_weapons()}</Segment>
 			<Segment value="summon">{m.collection_tab_summons()}</Segment>
 		</SegmentedControl>
-		<Input
-			bind:value={query}
-			type="text"
-			placeholder={m.search_placeholder()}
-			leftIcon="search"
-			contained
-			fullWidth
-			class="search-input"
-			onkeydown={onSearchKeydown}
-		/>
-		<div class="elements">
+		<!-- The search, with the element filter beside it -->
+		<div class="search-row">
+			<Input
+				bind:value={query}
+				type="text"
+				placeholder={m.search_placeholder()}
+				leftIcon="search"
+				contained
+				fullWidth
+				class="search-input"
+				onkeydown={onSearchKeydown}
+			/>
 			<ElementPicker
 				value={elements}
 				onValueChange={(value) => (elements = Array.isArray(value) ? value : [value])}
 				multiple
 				contained
-				size="small"
+				mode="compact"
 			/>
 		</div>
 	</div>
@@ -313,9 +314,16 @@
 			border-radius: $card-corner;
 		}
 
-		// As wide as its elements, not the pane
-		.elements {
-			align-self: flex-start;
+		// The search takes the row; the element filter keeps its own width
+		.search-row {
+			display: flex;
+			align-items: stretch;
+			gap: $unit;
+
+			> :global(:first-child) {
+				flex: 1;
+				min-width: 0;
+			}
 		}
 	}
 

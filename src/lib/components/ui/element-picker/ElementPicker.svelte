@@ -16,7 +16,8 @@
 		onValueChange?: (value: number | number[]) => void
 		multiple?: boolean
 		includeAny?: boolean
-		mode?: 'auto' | 'segmented' | 'dropdown'
+		/** compact: a small trigger with just the element's icon, opening the dropdown's menu */
+		mode?: 'auto' | 'segmented' | 'dropdown' | 'compact'
 		contained?: boolean
 		size?: 'small' | 'medium' | 'large'
 		showClear?: boolean
@@ -44,7 +45,12 @@
 	const isMobile = mobileQuery('(max-width: 640px)')
 
 	// Determine if we should use dropdown mode
-	const shouldUseDropdown = $derived(mode === 'dropdown' || (mode === 'auto' && isMobile.current))
+	const shouldUseDropdown = $derived(
+		mode === 'dropdown' || mode === 'compact' || (mode === 'auto' && isMobile.current)
+	)
+	const compact = $derived(mode === 'compact')
+	// Nothing picked shows the null element's icon, standing for any
+	const anyImage = getElementImage(0)
 
 	// Build element options for Select/MultiSelect
 	const options = $derived.by(() => {
@@ -88,7 +94,9 @@
 			{contained}
 			{disabled}
 			placeholder={m.placeholder_select_elements()}
-			fullWidth={true}
+			fullWidth={!compact}
+			{compact}
+			placeholderImage={anyImage}
 			class={className}
 		/>
 	{:else}
