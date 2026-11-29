@@ -25,6 +25,7 @@
 	} from '$lib/utils/gacha'
 	import { inPool, releasedBy } from '$lib/features/spark/pools'
 	import type { CatalogueItem } from '$lib/types/gacha'
+	import { touchQuery } from '$lib/utils/viewport.svelte'
 
 	interface Props {
 		/** The catalogue, read when it's needed, since it can still be loading */
@@ -59,6 +60,11 @@
 	// Weapons are the characters' weapons, shown as the weapon's own art; the
 	// spark records the character either way
 	const dragItem = (item: CatalogueItem): SparkDragItem => ({ id: item.identity, item })
+
+	// No dragging on touch screens, where a tap adds: a draggable tile holds
+	// the page still for its long press, so a swipe that starts on one
+	// wouldn't scroll the results
+	const touch = touchQuery()
 
 	type Tab = 'character' | 'weapon' | 'summon'
 	// svelte-ignore state_referenced_locally
@@ -205,23 +211,24 @@
 			<Segment value="weapon">{m.collection_tab_weapons()}</Segment>
 			<Segment value="summon">{m.collection_tab_summons()}</Segment>
 		</SegmentedControl>
-		<Input
-			bind:value={query}
-			type="text"
-			placeholder={m.search_placeholder()}
-			leftIcon="search"
-			contained
-			fullWidth
-			class="search-input"
-			onkeydown={onSearchKeydown}
-		/>
-		<div class="elements">
+		<!-- The search, with the element filter beside it -->
+		<div class="search-row">
+			<Input
+				bind:value={query}
+				type="text"
+				placeholder={m.search_placeholder()}
+				leftIcon="search"
+				contained
+				fullWidth
+				class="search-input"
+				onkeydown={onSearchKeydown}
+			/>
 			<ElementPicker
 				value={elements}
 				onValueChange={(value) => (elements = Array.isArray(value) ? value : [value])}
 				multiple
 				contained
-				size="small"
+				mode="compact"
 			/>
 		</div>
 	</div>
@@ -240,6 +247,7 @@
 							container={SPARK_PICKER}
 							position={index}
 							type={itemDragType(item)}
+							canDrag={!touch.current}
 						>
 							<button
 								type="button"
@@ -306,9 +314,16 @@
 			border-radius: $card-corner;
 		}
 
-		// As wide as its elements, not the pane
-		.elements {
-			align-self: flex-start;
+		// The search takes the row; the element filter keeps its own width
+		.search-row {
+			display: flex;
+			align-items: stretch;
+			gap: $unit;
+
+			> :global(:first-child) {
+				flex: 1;
+				min-width: 0;
+			}
 		}
 	}
 

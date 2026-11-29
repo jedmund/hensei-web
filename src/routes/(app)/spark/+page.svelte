@@ -39,6 +39,7 @@
 	import { sparkImageHeight, SPARK_IMAGE_WIDTH } from '$lib/components/spark/SparkImage.svelte'
 	import { readJson } from '$lib/features/gacha/api'
 	import { fetchRateUps } from '$lib/features/spark/rateUps'
+	import { SPARK_COLUMN_HEADINGS } from '$lib/features/spark/labels'
 	import {
 		addItem,
 		insertItem,
@@ -53,6 +54,7 @@
 		canMarkSparked,
 		writeSpark,
 		type Spark,
+		type SparkColumn,
 		type SparkMark
 	} from '$lib/features/spark/spark'
 	import { m } from '$lib/paraglide/messages'
@@ -60,7 +62,7 @@
 	import { gachaItemName, gachaItemThumbnail, newestGachaItemsFirst } from '$lib/utils/gacha'
 	import { copySparkImage, copySparkLink, saveSparkImage } from '$lib/features/spark/share'
 	import { sidebar } from '$lib/stores/sidebar.svelte'
-	import { MOBILE_QUERY } from '$lib/utils/viewport.svelte'
+	import { MOBILE_QUERY, touchQuery } from '$lib/utils/viewport.svelte'
 	import type { CatalogueItem } from '$lib/types/gacha'
 
 	let { data } = $props()
@@ -115,6 +117,17 @@
 	let drawsInput = $state<string | number>(initial.draws)
 	const today = todaySparkDate()
 
+	// Touch screens get no tooltips, which a tap can't show well
+	const touch = touchQuery()
+
+	// Where a tile's menu can move it: characters between new and gold moons;
+	// summons stay put
+	const OTHER_COLUMN: Record<SparkColumn, SparkColumn | undefined> = {
+		characters: 'moons',
+		moons: 'characters',
+		summons: undefined
+	}
+
 	// Saved sparks, for signed-in players: the one being edited, the list
 	// under the board, and the one open in the dialog
 	const signedIn = !!page.data.account?.userId
@@ -125,6 +138,9 @@
 	let savedId = $state<string | null>(null)
 	let saving = $state(false)
 	let confirmingClear = $state(false)
+	// Pool, season and draws fold away on phones until asked for; desktop
+	// always shows them (the fold is CSS, so the server's markup fits both)
+	let settingsOpen = $state(false)
 	const addCharacters = useAddCharactersToCollection()
 	let saved = $state<SavedSpark[]>([])
 	let savedPage = $state(1)
@@ -235,6 +251,9 @@
 			return
 		}
 		spark = next
+		// On phones the pane is a sheet over the board; close it to show what
+		// was added
+		if (window.matchMedia(MOBILE_QUERY).matches) sidebar.close()
 	}
 
 	// The party editor's sidebar, with a pane of every character and summon
@@ -403,6 +422,14 @@
 	{@const key = `${column}:${index}`}
 	{@const toggle = () => (spark = toggleSparked(spark, column, index))}
 	{@const remove = () => (spark = removeItem(spark, column, index))}
+	{@const other = OTHER_COLUMN[column]}
+	{@const moveTo = other ? SPARK_COLUMN_HEADINGS[other]() : undefined}
+	{@const move = () => {
+		if (!other) return
+		const next = moveItem(spark, { column, index }, { column: other, index: spark[other].length })
+		if (next === spark) toast.error(m.spark_column_full())
+		else spark = next
+	}}
 	<ContextMenuWrapper>
 		{#snippet trigger()}
 			<DropdownMenu bind:open={() => openTile === key, (open) => (openTile = open ? key : null)}>
@@ -426,6 +453,8 @@
 						canMark={canMarkSparked(spark)}
 						onToggleSparked={toggle}
 						onRemove={remove}
+						{moveTo}
+						onMove={move}
 					/>
 				{/snippet}
 			</DropdownMenu>
@@ -437,13 +466,15 @@
 				canMark={canMarkSparked(spark)}
 				onToggleSparked={toggle}
 				onRemove={remove}
+				{moveTo}
+				onMove={move}
 			/>
 		{/snippet}
 	</ContextMenuWrapper>
 {/snippet}
 
-{#snippet configure()}
-	<!-- The spark's settings and actions, along the bottom of the card -->
+<!-- The spark's settings; the board places them -->
+{#snippet fields()}
 	<div class="configure">
 		<!-- The date, and the rate-ups of the banner running that day -->
 		<div class="date-row">
@@ -462,9 +493,13 @@
 					<ul class="rate-up-items">
 						{#each rateUpItems.slice(0, RATE_UP_THUMBNAILS) as item (item.identity)}
 							<li>
-								<Tooltip content={gachaItemName(item, getLocale())}>
+								{#if touch.current}
 									<img src={gachaItemThumbnail(item)} alt={gachaItemName(item, getLocale())} />
-								</Tooltip>
+								{:else}
+									<Tooltip content={gachaItemName(item, getLocale())}>
+										<img src={gachaItemThumbnail(item)} alt={gachaItemName(item, getLocale())} />
+									</Tooltip>
+								{/if}
 							</li>
 						{/each}
 						{#if rateUpItems.length > RATE_UP_THUMBNAILS}
@@ -476,7 +511,22 @@
 				{/if}
 			</div>
 		</div>
-		<div class="settings">
+		<!-- Phones only: folds the pool, season and draws below -->
+		<div class="settings-toggle">
+			<Button
+				variant="secondary"
+				size="small"
+				fullWidth
+				rightIcon={settingsOpen ? 'chevron-up' : 'chevron-down'}
+				aria-expanded={settingsOpen}
+				aria-controls="spark-settings"
+				type="button"
+				onclick={() => (settingsOpen = !settingsOpen)}
+			>
+				{settingsOpen ? m.spark_hide_settings() : m.spark_show_settings()}
+			</Button>
+		</div>
+		<div class="settings" class:folded={!settingsOpen} id="spark-settings">
 			<div class="pool">
 				<Select
 					contained
@@ -511,6 +561,12 @@
 				/>
 			</div>
 		</div>
+	</div>
+{/snippet}
+
+<!-- Clearing, sharing and saving, along the bottom of the card -->
+{#snippet actions()}
+	<div class="configure">
 		<div class="actions">
 			<Button
 				variant="destructive-ghost"
@@ -568,7 +624,8 @@
 
 <div class="spark-page">
 	<SparkBoard
-		footer={configure}
+		settings={fields}
+		footer={actions}
 		data={resolved}
 		{tile}
 		onSlotClick={(column) => openPicker(column === 'summons' ? 'summon' : 'character')}
@@ -625,12 +682,10 @@
 		gap: $unit-2x;
 	}
 
-	// Set apart from the slots above it
 	.configure {
 		display: flex;
 		flex-direction: column;
 		gap: $unit-2x;
-		margin-top: $unit-2x;
 	}
 
 	// The date in a column as wide as the fields below it, its rate-ups beside
@@ -648,6 +703,15 @@
 		// The date picker sizes itself; make it fill its column
 		:global(.date > *) {
 			width: 100%;
+		}
+	}
+
+	// A row of its own under the rate-ups; only phones fold the settings
+	.settings-toggle {
+		display: none;
+
+		@media (max-width: 640px) {
+			display: block;
 		}
 	}
 
@@ -719,6 +783,10 @@
 
 		@media (max-width: 640px) {
 			grid-template-columns: minmax(0, 1fr);
+
+			&.folded {
+				display: none;
+			}
 		}
 
 		// As tall as the date picker above them

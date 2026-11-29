@@ -37,6 +37,14 @@
 		/** Bindable open state — useful when the parent wants to close the
 		 * dropdown imperatively (e.g. after the selection hits a cap). */
 		open?: boolean
+		/**
+		 * Just the selected options' images (up to three, then a count) and a
+		 * chevron, for a tight row; the menu is unchanged. The
+		 * placeholder becomes the trigger's label.
+		 */
+		compact?: boolean
+		/** The compact trigger's image when nothing is selected */
+		placeholderImage?: string
 	}
 
 	let {
@@ -51,7 +59,9 @@
 		contained = false,
 		fullWidth = false,
 		class: className = '',
-		open = $bindable(false)
+		open = $bindable(false),
+		compact = false,
+		placeholderImage
 	}: Props = $props()
 
 	// Convert options to string values for Bits UI. When `minSelected` is the
@@ -82,6 +92,13 @@
 		value.length > 0 ? options.find((opt) => opt.value === value[0]) : undefined
 	)
 
+	// A compact trigger shows this many selected images, then a count
+	const COMPACT_IMAGES = 3
+	// In the menu's order, whatever order they were picked in
+	const selectedImages = $derived(
+		options.filter((opt) => value.includes(opt.value) && opt.image).map((opt) => opt.image ?? '')
+	)
+
 	// Get selected labels for display
 	const selectedLabels = $derived.by(() => {
 		if (value.length === 0) return null
@@ -98,6 +115,7 @@
 			contained && 'contained',
 			fullWidth && 'full',
 			disabled && 'disabled',
+			compact && 'compact',
 			value.length > 0 && 'has-value',
 			className
 		]
@@ -123,8 +141,20 @@
 	{disabled}
 	items={stringOptions}
 >
-	<SelectPrimitive.Trigger class={selectClasses} data-placeholder={value.length === 0}>
-		{#if !displayText}
+	<SelectPrimitive.Trigger
+		class={selectClasses}
+		data-placeholder={value.length === 0}
+		aria-label={compact ? (selectedLabels ?? placeholder) : undefined}
+	>
+		{#if compact}
+			{@const images = selectedImages.length > 0 ? selectedImages : [placeholderImage ?? '']}
+			{#each images.slice(0, COMPACT_IMAGES).filter(Boolean) as image, index (index)}
+				<img src={image} alt="" class="trigger-image" />
+			{/each}
+			{#if value.length > COMPACT_IMAGES}
+				<span class="more">+{value.length - COMPACT_IMAGES}</span>
+			{/if}
+		{:else if !displayText}
 			{#if firstSelectedOption?.imageBackground}
 				<span
 					class="trigger-image-container"
@@ -142,11 +172,13 @@
 				></span>
 			{/if}
 		{/if}
-		<span class="text">{displayText ?? selectedLabels ?? placeholder}</span>
+		{#if !compact}
+			<span class="text">{displayText ?? selectedLabels ?? placeholder}</span>
+		{/if}
 		<Icon name="chevron-down-small" size={14} class="chevron" />
 	</SelectPrimitive.Trigger>
 
-	<SelectPrimitive.Content class="multi-content">
+	<SelectPrimitive.Content class="multi-content{compact ? ' compact' : ''}">
 		<SelectPrimitive.Viewport>
 			{#each stringOptions as option (option.value)}
 				<SelectPrimitive.Item
@@ -331,6 +363,26 @@
 	// Variant: full width
 	:global([data-select-trigger].multi-select.full) {
 		width: 100%;
+	}
+
+	// Variant: compact, an image and a chevron. No height of its own, so a
+	// row can stretch it to the field beside it.
+	:global([data-select-trigger].multi-select.compact) {
+		flex: none;
+		min-height: 0;
+		padding-block: 0;
+
+		:global(.more) {
+			color: var(--text-secondary);
+			font-size: $font-small;
+			font-weight: $medium;
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	// A compact trigger is narrower than its labels, so the menu takes their width
+	:global([data-select-content].multi-content.compact) {
+		min-width: max(var(--bits-select-anchor-width), calc($unit * 22));
 	}
 
 	// Dropdown content
