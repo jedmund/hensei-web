@@ -251,6 +251,9 @@
 			return
 		}
 		spark = next
+		// On phones the pane is a sheet over the board; close it to show what
+		// was added
+		if (window.matchMedia(MOBILE_QUERY).matches) sidebar.close()
 	}
 
 	// The party editor's sidebar, with a pane of every character and summon
