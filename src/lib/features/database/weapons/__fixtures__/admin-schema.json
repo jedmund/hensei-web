@@ -223,6 +223,7 @@
 		"forged_from": "scalar",
 		"forge_chain_id": "scalar",
 		"forge_order": "scalar",
+		"collab_event_id": "scalar",
 		"nicknames_en": "array",
 		"nicknames_jp": "array",
 		"promotions": "array",

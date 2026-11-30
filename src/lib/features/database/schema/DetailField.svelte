@@ -99,6 +99,15 @@
 			<AssociatedEntityLink type="weapon" entity={ref} />
 		{:else if field.kind === 'reference' && field.resource === 'job'}
 			<AssociatedEntityLink type="job" entity={ref} />
+		{:else if field.kind === 'reference' && field.resource === 'collabEvent'}
+			<Button
+				href={localizeHref(`/database/events/${ref.id}`)}
+				variant="ghost"
+				size="small"
+				rightIcon="chevron-right-small"
+			>
+				{localizedName(ref.name)}
+			</Button>
 		{:else if field.kind === 'reference' && field.resource === 'raidGroup'}
 			<Button
 				href={localizeHref(`/database/raid-groups/${ref.id}`)}

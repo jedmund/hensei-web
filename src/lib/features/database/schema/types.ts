@@ -100,6 +100,7 @@ export type ReferenceResource =
 	| 'raidGroup'
 	| 'raid'
 	| 'job'
+	| 'collabEvent'
 
 /** Column options. The column id is the field key, the header its label */
 export type ListOptions<Row> = Partial<Omit<ColumnBase<Row>, 'id' | 'header'>> & {

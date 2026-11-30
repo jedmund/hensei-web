@@ -2619,6 +2619,8 @@
 	"db_weapons_hint_promotions": "Gacha pools where this weapon appears",
 	"db_weapons_field_recruits": "Recruits",
 	"db_weapons_hint_recruits": "Character recruited by this weapon",
+	"db_weapons_field_collab_event": "Collab",
+	"db_weapons_hint_collab_event": "The collab whose gacha draws this weapon",
 	"db_weapons_field_extra_prerequisite": "Extra Prerequisite",
 	"db_weapons_hint_extra_prerequisite": "Min uncap for Additional Weapons",
 	"db_weapons_field_variant": "Variant",

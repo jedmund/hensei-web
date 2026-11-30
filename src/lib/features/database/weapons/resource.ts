@@ -28,7 +28,7 @@ import {
 	standardMaxLevel
 } from '$lib/features/database/uncapRules'
 import { BULLET_TYPES } from '$lib/types/api/entities'
-import { PROMOTION_NAMES } from '$lib/types/enums'
+import { Promotion, PROMOTION_NAMES } from '$lib/types/enums'
 import { getElementOptions } from '$lib/utils/element'
 import {
 	buildGamewithUrl,
@@ -54,6 +54,9 @@ const transcendence = (v: Values) => v.transcendence === true
 const awakening = (v: Values) => v.awakening === true
 /** Detail rows shown whatever the form's `when` says */
 const always = () => true
+// Collab is the only promotion: drawn only on its own collab's gacha
+const isCollabOnly = (promotions: unknown) =>
+	Array.isArray(promotions) && promotions.length === 1 && promotions[0] === Promotion.Collab
 
 const options = (labels: Record<number, string>) => (): EnumOption[] =>
 	Object.entries(labels).map(([value, label]) => ({ value: Number(value), label }))
@@ -141,6 +144,18 @@ export const weaponsResource = defineResource<AdminWeaponRow, Weapon>({
 			resource: 'character',
 			id: (ref) =>
 				typeof ref === 'string' ? ref : ((ref as Weapon['recruits'])?.granblueId ?? null)
+		},
+		{
+			key: 'collab_event_id',
+			kind: 'reference',
+			label: m.db_weapons_field_collab_event,
+			sublabel: m.db_weapons_hint_collab_event,
+			resource: 'collabEvent',
+			read: (w) => w.collabEvent,
+			// Only Collab-only weapons belong to a collab; hiding it clears it
+			when: (v) => isCollabOnly(v.promotions),
+			whenHidden: 'empty',
+			detail: { hideWhenEmpty: true }
 		},
 		// Uncap
 		{
@@ -588,7 +603,11 @@ export const weaponsResource = defineResource<AdminWeaponRow, Weapon>({
 				fields: ['element_variant_ids'],
 				component: 'elementVariantIds'
 			},
-			{ id: 'gacha', title: m.db_weapons_section_gacha, fields: ['promotions', 'recruits'] },
+			{
+				id: 'gacha',
+				title: m.db_weapons_section_gacha,
+				fields: ['promotions', 'collab_event_id', 'recruits']
+			},
 			{
 				id: 'uncap',
 				title: m.db_weapons_col_uncap,

@@ -587,9 +587,11 @@ const CLEARABLE = ['name_jp', 'series', 'recruits', 'wiki_en', 'wiki_ja', 'gamew
  *   longer send ''.
  * - The awakening switch: a weapon without an awakening level sends
  *   `max_awakening_level: null` and no awakenings.
+ * - GBF-325: a weapon that isn't Collab-only sends `collab_event_id: null`,
+ *   which the old pages didn't have.
  */
 function decided(payload: Record<string, unknown>) {
-	const out = { ...payload }
+	const out: Record<string, unknown> = { ...payload, collab_event_id: null }
 	for (const key of CLEARABLE) if (out[key] === undefined || out[key] === '') out[key] = null
 	if (!out.max_awakening_level) {
 		out.max_awakening_level = null
@@ -688,8 +690,12 @@ function schemaEditPayload(weapon: Weapon) {
 describe('weapons resource: edit payload parity', () => {
 	it('matches the edit page for a fully filled weapon', () => {
 		expect(wire(schemaEditPayload(fullWeapon))).toEqual(expectedEdit(fullWeapon))
-		// Nothing filled in is affected by the decided changes
-		expect(expectedEdit(fullWeapon)).toEqual(wire(legacyEditPayload(legacyEditData(fullWeapon))))
+		// Nothing filled in is affected by the decided changes; the old page had
+		// no collab field
+		expect(expectedEdit(fullWeapon)).toEqual({
+			...wire(legacyEditPayload(legacyEditData(fullWeapon))),
+			collab_event_id: null
+		})
 	})
 
 	it('matches the edit page for blank optional values, with the decided changes', () => {

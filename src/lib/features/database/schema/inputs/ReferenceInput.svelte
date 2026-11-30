@@ -1,13 +1,14 @@
 <script lang="ts">
 	// A reference's input, by the resource it points at: a typeahead for
 	// characters and weapons, a select for weapon series, summon series, raid
-	// groups and jobs, and a select of the chosen weapon series' variants (no row
+	// groups, jobs and collab events, and a select of the chosen weapon series' variants (no row
 	// when it has none)
 	import { createQuery } from '@tanstack/svelte-query'
 	import { m } from '$lib/paraglide/messages'
 	import { entityQueries } from '$lib/api/queries/entity.queries'
 	import { jobQueries } from '$lib/api/queries/job.queries'
 	import { raidQueries } from '$lib/api/queries/raid.queries'
+	import { eventQueries } from '$lib/api/queries/event.queries'
 	import { jobOptionLabel, sortJobs } from '$lib/utils/jobUtils'
 	import DetailItem from '$lib/components/ui/DetailItem.svelte'
 	import CharacterTypeahead from '$lib/components/ui/CharacterTypeahead.svelte'
@@ -48,6 +49,12 @@
 
 	const jobsQuery = createQuery(() => ({ ...jobQueries.list(), enabled: resource === 'job' }))
 
+	// Every collab, drafts too, so a new one can be linked before it's approved
+	const collabEventsQuery = createQuery(() => ({
+		...eventQueries.list({ kind: 'collab', status: 'all' }),
+		enabled: resource === 'collabEvent'
+	}))
+
 	// A variant belongs to the series picked on the same form
 	const seriesId = $derived((form.values.series as string | null) ?? '')
 	const seriesQuery = createQuery(() => ({
@@ -76,6 +83,18 @@
 			const jobs = jobsQuery.data
 			if (!jobs) return []
 			return [none, ...sortJobs(jobs).map((j) => ({ value: j.id, label: jobOptionLabel(j) }))]
+		}
+		if (resource === 'collabEvent') {
+			const events = collabEventsQuery.data
+			if (!events) return []
+			// Newest first, as the API lists them; the year tells reruns apart
+			return [
+				none,
+				...events.map((e) => ({
+					value: e.id,
+					label: `${localizedName(e.name)} (${e.startsAt.slice(0, 4)})`
+				}))
+			]
 		}
 		if (resource === 'weaponSeriesVariant') {
 			const variants = seriesQuery.data?.variants ?? []
