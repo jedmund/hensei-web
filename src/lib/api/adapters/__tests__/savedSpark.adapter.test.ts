@@ -6,7 +6,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import {
 	SavedSparkAdapter,
-	formatSparkDate,
 	fromSavedSpark,
 	isSparkDate,
 	toSavedSparkPayload,
@@ -124,10 +123,11 @@ describe('saved spark conversion', () => {
 })
 
 describe('spark dates', () => {
-	it('formats the local day, not the UTC one', () => {
-		// Late evening west of UTC is already the next day in UTC
-		expect(formatSparkDate(new Date(2026, 10, 27, 23, 30))).toBe('2026-11-27')
-		expect(todaySparkDate(new Date(2026, 0, 5, 0, 5))).toBe('2026-01-05')
+	it("dates today in JST, whatever the viewer's time zone", () => {
+		// 15:30 UTC is already the next day in Tokyo
+		expect(todaySparkDate(new Date('2026-11-27T15:30:00Z'))).toBe('2026-11-28')
+		expect(todaySparkDate(new Date('2026-11-27T14:30:00Z'))).toBe('2026-11-27')
+		expect(todaySparkDate(new Date('2025-12-31T15:00:00Z'))).toBe('2026-01-01')
 	})
 
 	it('accepts only real days as YYYY-MM-DD', () => {
