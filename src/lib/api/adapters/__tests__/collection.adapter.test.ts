@@ -53,6 +53,23 @@ describe('CollectionAdapter', () => {
 			expect(global.fetch).toHaveBeenCalledTimes(1)
 		})
 
+		it('should fetch granblue ids in one game_ids request', async () => {
+			global.fetch = mockApiResponse({
+				weapons: ['900'],
+				summons: [],
+				artifacts: [],
+				characters: ['3040000200', '3040001000']
+			})
+
+			const result = await adapter.getCollectedCharacterGranblueIds('user-1')
+
+			expect(result).toEqual(['3040000200', '3040001000'])
+			expect(global.fetch).toHaveBeenCalledTimes(1)
+			expect(String(vi.mocked(global.fetch).mock.calls[0]?.[0])).toContain(
+				'/users/user-1/collection/game_ids'
+			)
+		})
+
 		it('should wrap raw characters into collection objects when unowned=true', async () => {
 			global.fetch = mockApiResponse(API.listCharactersUnowned)
 
