@@ -196,10 +196,15 @@ export class CollectionAdapter extends BaseAdapter {
 
 	/**
 	 * Gets the granblue ids of all characters in a user's collection, for
-	 * matching against game data (the gacha simulator's moons)
+	 * matching against game data (the spark maker's and the gacha simulator's
+	 * moons). One request for the ids alone, not the paged full records.
 	 */
 	async getCollectedCharacterGranblueIds(userId: string): Promise<string[]> {
-		return (await this.listAllCharacters(userId)).map((c) => c.character.granblueId)
+		const ids = await this.request<{ characters: string[] }>(
+			`/users/${userId}/collection/game_ids`,
+			{ method: 'GET' }
+		)
+		return ids.characters
 	}
 
 	private async listAllCharacters(userId: string): Promise<CollectionCharacter[]> {
