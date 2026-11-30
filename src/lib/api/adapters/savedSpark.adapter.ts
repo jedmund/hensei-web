@@ -19,14 +19,16 @@ const DEFAULT_PER_PAGE = 15
 
 const SPARK_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
 
-/** A local date as YYYY-MM-DD. Not toISOString(), which gives the UTC day. */
-export function formatSparkDate(date: Date): string {
-	const pad = (value: number) => String(value).padStart(2, '0')
-	return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-}
+// The game's day: en-CA writes dates as YYYY-MM-DD
+const JST_DAY = new Intl.DateTimeFormat('en-CA', {
+	timeZone: 'Asia/Tokyo',
+	year: 'numeric',
+	month: '2-digit',
+	day: '2-digit'
+})
 
-/** Today in the viewer's time zone: the default spark date, and the latest one to offer */
-export const todaySparkDate = (now: Date = new Date()) => formatSparkDate(now)
+/** Today in JST, the game's time: the default spark date, and the latest one to offer */
+export const todaySparkDate = (now: Date = new Date()) => JST_DAY.format(now)
 
 /** True for a real calendar day written as YYYY-MM-DD */
 export function isSparkDate(value: string): boolean {
