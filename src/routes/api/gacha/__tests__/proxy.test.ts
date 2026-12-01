@@ -34,6 +34,14 @@ describe('gacha API proxy', () => {
 			expect.objectContaining({ method: 'GET' })
 		)
 	})
+	it("passes the spark maker's pool lookups through", async () => {
+		const input = event('pool_on')
+		await GET(input as unknown as Parameters<typeof GET>[0])
+		expect(input.fetch).toHaveBeenCalledWith(
+			'http://api.test/api/v1/gacha/pool_on?mode=classic',
+			expect.objectContaining({ method: 'GET' })
+		)
+	})
 	it('restricts proxy paths and methods', async () => {
 		await expect(
 			GET(event('../users') as unknown as Parameters<typeof GET>[0])
