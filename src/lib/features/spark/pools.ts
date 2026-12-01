@@ -72,11 +72,12 @@ const season = (value: string, label: () => string, promotion: Promotion): Spark
 })
 
 export const SPARK_SEASONS: SparkPromotion[] = [
+	// In the order they run through the year
 	season('valentines', m.gacha_valentines, Promotion.Valentine),
+	season('formal', m.gacha_formal, Promotion.Formal),
 	season('summer', m.gacha_summer, Promotion.Summer),
 	season('halloween', m.gacha_halloween, Promotion.Halloween),
-	season('holiday', m.gacha_holiday, Promotion.Holiday),
-	season('formal', m.gacha_formal, Promotion.Formal)
+	season('holiday', m.gacha_holiday, Promotion.Holiday)
 ]
 
 /** The pool whose gacha runs one collab at a time */
