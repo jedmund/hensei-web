@@ -1278,6 +1278,8 @@
 	"settings_privacy_private_desc": "Only you can view your collection",
 	"settings_import_weapons": "Import items to collection",
 	"settings_import_weapons_subtitle": "Automatically add items from imported parties to your collection",
+	"settings_spark_capture": "Build sparks from draws",
+	"settings_spark_capture_subtitle": "The extension adds your gacha draws to a saved spark for each banner",
 	"settings_default_import_visibility": "Default import visibility",
 	"settings_default_import_visibility_subtitle": "Privacy setting for parties imported from the extension",
 	"collection_tab_characters": "Characters",

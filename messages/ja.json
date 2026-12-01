@@ -1224,6 +1224,8 @@
 	"settings_privacy_private_desc": "自分だけがコレクションを閲覧できます",
 	"settings_import_weapons": "アイテムをコレクションにインポート",
 	"settings_import_weapons_subtitle": "インポートした編成のアイテムを自動的にコレクションに追加します",
+	"settings_spark_capture": "ガチャ結果で天井を作成",
+	"settings_spark_capture_subtitle": "拡張機能がガチャ結果をバナーごとの保存した天井に追加します",
 	"settings_default_import_visibility": "インポート時のデフォルト公開設定",
 	"settings_default_import_visibility_subtitle": "拡張機能からインポートした編成の公開設定",
 	"collection_tab_characters": "キャラクター",
