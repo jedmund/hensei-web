@@ -40,6 +40,7 @@
 	import { sparkImageHeight, SPARK_IMAGE_WIDTH } from '$lib/components/spark/SparkImage.svelte'
 	import { readJson } from '$lib/features/gacha/api'
 	import { fetchRateUps } from '$lib/features/spark/rateUps'
+	import { fetchPoolOn } from '$lib/features/spark/poolOn'
 	import { SPARK_COLUMN_HEADINGS } from '$lib/features/spark/labels'
 	import {
 		addItem,
@@ -74,6 +75,9 @@
 		return read.date ? read : { ...read, date: todaySparkDate() }
 	})()
 	let spark = $state<Spark>(initial)
+	// Whether the pool and season are the player's: picked, or brought by a
+	// link or a saved spark. Until then, the date's banner fills them in.
+	let kindChosen = $state(initial.pool !== null || initial.season !== null)
 	let items = $state<CatalogueItem[]>([])
 	let loading = $state(true)
 	let failure = $state('')
@@ -109,6 +113,7 @@
 	])
 
 	function setPool(value: string) {
+		kindChosen = true
 		const pool = value || null
 		// Classic and Collab pools have no seasons, and only Collab has collabs
 		spark = {
@@ -136,6 +141,7 @@
 	}
 
 	function setSeason(value: string) {
+		kindChosen = true
 		spark = { ...spark, season: value || null }
 	}
 	// The signed-in player's characters (granblue ids), so what they add goes
@@ -218,6 +224,27 @@
 	})
 
 	const resolved = $derived({ ...resolveSpark(spark, byId).data, rateUps })
+
+	// The date's banner fills in the pool and season until the player has
+	// their own (GBF-330): a gala if one ran that day, and its season. Read
+	// through a derived date so filling them in doesn't ask again.
+	const sparkDate = $derived(spark.date)
+	$effect(() => {
+		const date = sparkDate
+		if (kindChosen || !date) return
+		const controller = new AbortController()
+		void fetchPoolOn(fetch, '/api', date, controller.signal).then((kind) => {
+			if (controller.signal.aborted || !kind || kindChosen || spark.date !== date) return
+			const pool = poolOpenOn(kind.pool, date) ? kind.pool : null
+			spark = {
+				...spark,
+				pool,
+				season: poolTakesSeason(pool) ? kind.season : null,
+				collab: null
+			}
+		})
+		return () => controller.abort()
+	})
 
 	/** Rate-up thumbnails shown beside the date before the rest are counted */
 	const RATE_UP_THUMBNAILS = 10
@@ -425,6 +452,7 @@
 		drawsInput = loaded.spark.draws
 		savedId = row.id
 		loadedSpark = loaded.spark
+		kindChosen = true
 		savedLockVersion = row.lockVersion
 		editingInProgress = row.inProgress ?? false
 	}
@@ -533,6 +561,7 @@
 		loadedSpark = null
 		savedLockVersion = undefined
 		editingInProgress = false
+		kindChosen = false
 	}
 
 	function setDraws(value: string | number) {
