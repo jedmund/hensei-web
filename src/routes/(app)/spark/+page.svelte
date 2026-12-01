@@ -13,6 +13,8 @@
 	import Input from '$lib/components/ui/Input.svelte'
 	import Select from '$lib/components/ui/Select.svelte'
 	import {
+		COLLAB_POOL,
+		collabsOn,
 		poolOpenOn,
 		poolTakesSeason,
 		SPARK_POOLS,
@@ -94,17 +96,45 @@
 		...SPARK_SEASONS.map((entry) => ({ value: entry.value, label: entry.label() }))
 	]
 	const seasonAvailable = $derived(poolTakesSeason(spark.pool))
+	// The Collab pool runs one collab at a time; the ones that had begun by
+	// the spark's date take the season's place
+	const collabPool = $derived(spark.pool === COLLAB_POOL)
+	const collabOptions = $derived([
+		{ value: '', label: m.spark_collab_all() },
+		...collabsOn(items, spark.date).map((collab) => ({
+			value: collab.id,
+			label:
+				(getLocale() === 'ja'
+					? collab.name.ja || collab.name.en
+					: collab.name.en || collab.name.ja) ?? ''
+		}))
+	])
 
 	function setPool(value: string) {
 		const pool = value || null
-		// Classic and Collab pools have no seasons
-		spark = { ...spark, pool, season: poolTakesSeason(pool) ? spark.season : null }
+		// Classic and Collab pools have no seasons, and only Collab has collabs
+		spark = {
+			...spark,
+			pool,
+			season: poolTakesSeason(pool) ? spark.season : null,
+			collab: pool === COLLAB_POOL ? spark.collab : null
+		}
 	}
 
-	// A date before the chosen Classic pool opened clears the pool
+	// A date before the chosen Classic pool opened clears the pool, and one
+	// before the chosen collab began clears the collab
 	function setDate(value: string | null | undefined) {
 		const date = value ?? null
-		spark = { ...spark, date, pool: poolOpenOn(spark.pool, date) ? spark.pool : null }
+		const pool = poolOpenOn(spark.pool, date) ? spark.pool : null
+		const collab =
+			pool === COLLAB_POOL && collabsOn(items, date).some((entry) => entry.id === spark.collab)
+				? spark.collab
+				: null
+		spark = { ...spark, date, pool, collab }
+	}
+
+	function setCollab(value: string) {
+		spark = { ...spark, collab: value || null }
 	}
 
 	function setSeason(value: string) {
@@ -267,7 +297,12 @@
 				onAdd: add,
 				drag,
 				initialTab,
-				pool: () => ({ pool: spark.pool, season: spark.season, date: spark.date }),
+				pool: () => ({
+					pool: spark.pool,
+					season: spark.season,
+					date: spark.date,
+					collab: spark.collab
+				}),
 				userElement: () => userElement
 			},
 			{ scrollable: false }
@@ -538,15 +573,26 @@
 				/>
 			</div>
 			<div class="season">
-				<Select
-					contained
-					label={m.spark_season()}
-					options={seasonOptions}
-					value={spark.season ?? ''}
-					onValueChange={(value) => setSeason(value ?? '')}
-					disabled={!seasonAvailable}
-					fullWidth
-				/>
+				{#if collabPool}
+					<Select
+						contained
+						label={m.spark_collab()}
+						options={collabOptions}
+						value={spark.collab ?? ''}
+						onValueChange={(value) => setCollab(value ?? '')}
+						fullWidth
+					/>
+				{:else}
+					<Select
+						contained
+						label={m.spark_season()}
+						options={seasonOptions}
+						value={spark.season ?? ''}
+						onValueChange={(value) => setSeason(value ?? '')}
+						disabled={!seasonAvailable}
+						fullWidth
+					/>
+				{/if}
 			</div>
 			<div class="draws">
 				<Input
@@ -773,7 +819,7 @@
 		font-size: $font-small;
 	}
 
-	// Pool, season and draws in equal columns, labels lined up across the top;
+	// Pool, season (or collab) and draws in equal columns, labels lined up across the top;
 	// stacked on phones
 	.settings {
 		display: grid;

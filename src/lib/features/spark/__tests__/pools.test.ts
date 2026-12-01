@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { inPool, poolOpenOn, poolTakesSeason, releasedBy } from '../pools'
-import type { CatalogueItem } from '$lib/types/gacha'
+import { collabsOn, inPool, poolOpenOn, poolTakesSeason, releasedBy } from '../pools'
+import type { CatalogueCollab, CatalogueItem } from '$lib/types/gacha'
 
 const item = (promotions: number[]) => ({ promotions }) as CatalogueItem
 
@@ -88,5 +88,37 @@ describe('pools by date', () => {
 		expect(releasedBy(released, '2020-05-01')).toBe(true)
 		expect(releasedBy(released, null)).toBe(true)
 		expect(releasedBy(item([1]), '2015-01-01')).toBe(true)
+	})
+})
+
+describe('collabs', () => {
+	const collab = (id: string, startsAt: string): CatalogueCollab => ({
+		id,
+		name: { en: id, ja: null },
+		starts_at: startsAt
+	})
+	// Slime began at 17:00 JST on 11/15, which is 08:00 UTC
+	const slime = collab('slime', '2024-11-15T08:00:00Z')
+	const bleach = collab('bleach', '2026-07-22T08:00:00Z')
+	const weapon = (of: CatalogueCollab) => ({ promotions: [10], collab: of }) as CatalogueItem
+	const ordinary = item([1, 4, 5, 6, 7, 8, 9, 10, 11])
+
+	it("offers one collab's items, and the ordinary ones, once it's chosen", () => {
+		expect(inPool(weapon(bleach), 'collab', null, null, 'bleach')).toBe(true)
+		expect(inPool(weapon(slime), 'collab', null, null, 'bleach')).toBe(false)
+		expect(inPool(ordinary, 'collab', null, null, 'bleach')).toBe(true)
+	})
+
+	it('offers every collab with none chosen, and ignores a collab on other pools', () => {
+		expect(inPool(weapon(slime), 'collab')).toBe(true)
+		expect(inPool(weapon(slime), null, null, null, 'bleach')).toBe(true)
+	})
+
+	it('lists the collabs begun by the date (JST), newest first, each once', () => {
+		const items = [weapon(slime), weapon(bleach), weapon(bleach), ordinary]
+		expect(collabsOn(items, null).map((entry) => entry.id)).toEqual(['bleach', 'slime'])
+		expect(collabsOn(items, '2026-07-22').map((entry) => entry.id)).toEqual(['bleach', 'slime'])
+		expect(collabsOn(items, '2026-07-21').map((entry) => entry.id)).toEqual(['slime'])
+		expect(collabsOn(items, '2024-11-14')).toEqual([])
 	})
 })

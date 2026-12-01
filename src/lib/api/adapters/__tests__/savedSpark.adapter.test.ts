@@ -22,8 +22,11 @@ const spark: Spark = {
 	draws: 600,
 	date: '2026-11-20',
 	pool: 'flash',
-	season: 'halloween'
+	season: 'halloween',
+	collab: null
 }
+
+const COLLAB = '0b7c6a52-6f33-4c8e-9d3a-1f2e3d4c5b6a'
 
 // The API's saved spark: the spark's fields, with its date as sparkDate
 const saved: SavedSpark = {
@@ -36,6 +39,7 @@ const saved: SavedSpark = {
 	draws: spark.draws,
 	pool: spark.pool,
 	season: spark.season,
+	collabEventId: null,
 	createdAt: '2026-11-20T10:00:00Z',
 	updatedAt: '2026-11-20T10:00:00Z'
 }
@@ -47,6 +51,7 @@ const apiSpark = {
 	draws: 600,
 	pool: 'flash',
 	season: 'halloween',
+	collab_event_id: null,
 	characters: ['1040000000', '1040000100'],
 	moons: ['1040000200'],
 	summons: ['2040000000'],
@@ -65,8 +70,22 @@ describe('saved spark conversion', () => {
 			sparkedMarks: [{ column: 'characters', index: 1 }],
 			draws: 600,
 			pool: 'flash',
-			season: 'halloween'
+			season: 'halloween',
+			collabEventId: null
 		})
+	})
+
+	it('round-trips the collab of a Collab-pool spark', () => {
+		const collab = { ...spark, pool: 'collab', season: null, collab: COLLAB }
+		const payload = toSavedSparkPayload(collab, '2026-11-20')
+		expect(payload).toMatchObject({ pool: 'collab', collabEventId: COLLAB })
+		expect(fromSavedSpark({ ...saved, ...payload }).spark).toEqual(collab)
+	})
+
+	it('reads a spark saved before collabs were kept', () => {
+		const older = { ...saved } as Partial<SavedSpark>
+		delete older.collabEventId
+		expect(fromSavedSpark(older as SavedSpark).spark.collab).toBeNull()
 	})
 
 	it('copies the lists so later edits to the spark do not leak in', () => {
@@ -198,7 +217,8 @@ describe('SavedSparkAdapter', () => {
 				sparked_marks: [{ column: 'characters', index: 1 }],
 				draws: 600,
 				pool: 'flash',
-				season: 'halloween'
+				season: 'halloween',
+				collab_event_id: null
 			}
 		})
 		expect(result).toEqual(saved)

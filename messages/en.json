@@ -3546,6 +3546,8 @@
 	"spark_show_settings": "Show pool, season and draws",
 	"spark_hide_settings": "Hide pool, season and draws",
 	"spark_season": "Season",
+	"spark_collab": "Collab",
+	"spark_collab_all": "All collabs",
 	"spark_season_none": "None",
 	"spark_pool_name_collab": "Collab Gacha",
 	"spark_pool_name_classic": "Classic I Gacha",

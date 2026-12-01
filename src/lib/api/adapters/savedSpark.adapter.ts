@@ -49,7 +49,8 @@ export function toSavedSparkPayload(spark: Spark, sparkDate: string): SavedSpark
 		sparkedMarks: fitMarks(spark.sparked, spark.draws),
 		draws: spark.draws,
 		pool: spark.pool,
-		season: spark.season
+		season: spark.season,
+		collabEventId: spark.collab
 	}
 }
 
@@ -62,7 +63,13 @@ export function fromSavedSpark(saved: SavedSpark): { spark: Spark; sparkDate: st
 	return {
 		spark: readSpark(
 			new URLSearchParams(
-				writeSpark({ ...saved, sparked: saved.sparkedMarks ?? [], date: saved.sparkDate })
+				writeSpark({
+					...saved,
+					sparked: saved.sparkedMarks ?? [],
+					date: saved.sparkDate,
+					// Saved before collabs were kept
+					collab: saved.collabEventId ?? null
+				})
 			)
 		),
 		sparkDate: saved.sparkDate

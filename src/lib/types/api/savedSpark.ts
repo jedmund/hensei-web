@@ -17,6 +17,8 @@ export interface SavedSpark {
 	/** The gacha it was on, as the spark maker's pool and season values */
 	pool: string | null
 	season: string | null
+	/** On the Collab pool, the collab event it was on */
+	collabEventId: string | null
 	createdAt: string
 	updatedAt: string
 }
@@ -24,5 +26,13 @@ export interface SavedSpark {
 /** What create and update send (camelCase; the adapter snake-cases it) */
 export type SavedSparkPayload = Pick<
 	SavedSpark,
-	'sparkDate' | 'characters' | 'moons' | 'summons' | 'sparkedMarks' | 'draws' | 'pool' | 'season'
+	| 'sparkDate'
+	| 'characters'
+	| 'moons'
+	| 'summons'
+	| 'sparkedMarks'
+	| 'draws'
+	| 'pool'
+	| 'season'
+	| 'collabEventId'
 >
