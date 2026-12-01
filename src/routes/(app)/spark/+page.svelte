@@ -823,7 +823,8 @@
 	// stacked on phones
 	.settings {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		// Draws holds at most five digits and its stepper; the menus share the rest
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc($unit * 14);
 		align-items: start;
 		gap: $unit-2x;
 
