@@ -100,7 +100,6 @@
 	// the spark's date take the season's place
 	const collabPool = $derived(spark.pool === COLLAB_POOL)
 	const collabOptions = $derived([
-		{ value: '', label: m.spark_collab_all() },
 		...collabsOn(items, spark.date).map((collab) => ({
 			value: collab.id,
 			label:
@@ -168,7 +167,7 @@
 	let savedId = $state<string | null>(null)
 	let saving = $state(false)
 	let confirmingClear = $state(false)
-	// Pool, season and draws fold away on phones until asked for; desktop
+	// Pool and season fold away on phones until asked for; desktop
 	// always shows them (the fold is CSS, so the server's markup fits both)
 	let settingsOpen = $state(false)
 	const addCharacters = useAddCharactersToCollection()
@@ -511,8 +510,20 @@
 <!-- The spark's settings; the board places them -->
 {#snippet fields()}
 	<div class="configure">
-		<!-- The date, and the rate-ups of the banner running that day -->
+		<!-- Draws, the date, and the rate-ups of the banner running that day -->
 		<div class="date-row">
+			<div class="draws">
+				<Input
+					contained
+					label={m.spark_draws()}
+					type="number"
+					min="1"
+					max={String(MAX_DRAWS)}
+					bind:value={drawsInput}
+					handleInput={() => setDraws(drawsInput)}
+					fullWidth
+				/>
+			</div>
 			<div class="date">
 				<DatePicker
 					label={m.spark_date()}
@@ -546,7 +557,7 @@
 				{/if}
 			</div>
 		</div>
-		<!-- Phones only: folds the pool, season and draws below -->
+		<!-- Phones only: folds the pool and season below -->
 		<div class="settings-toggle">
 			<Button
 				variant="secondary"
@@ -578,6 +589,7 @@
 						contained
 						label={m.spark_collab()}
 						options={collabOptions}
+						placeholder={m.spark_collab_choose()}
 						value={spark.collab ?? ''}
 						onValueChange={(value) => setCollab(value ?? '')}
 						fullWidth
@@ -593,18 +605,6 @@
 						fullWidth
 					/>
 				{/if}
-			</div>
-			<div class="draws">
-				<Input
-					contained
-					label={m.spark_draws()}
-					type="number"
-					min="1"
-					max={String(MAX_DRAWS)}
-					bind:value={drawsInput}
-					handleInput={() => setDraws(drawsInput)}
-					fullWidth
-				/>
 			</div>
 		</div>
 	</div>
@@ -734,21 +734,39 @@
 		gap: $unit-2x;
 	}
 
-	// The date in a column as wide as the fields below it, its rate-ups beside
-	// it; stacked on phones
+	// Draws, then the date at its own width, then the date's rate-ups; on
+	// phones the rate-ups go below
 	.date-row {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		// Draws holds at most five digits and its stepper
+		grid-template-columns: calc($unit * 12) auto minmax(0, 1fr);
+		grid-template-areas: 'draws date rate-ups';
 		align-items: start;
 		gap: $unit-2x;
 
 		@media (max-width: 640px) {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template-columns: calc($unit * 12) minmax(0, 1fr);
+			grid-template-areas:
+				'draws date'
+				'rate-ups rate-ups';
 		}
 
-		// The date picker sizes itself; make it fill its column
-		:global(.date > *) {
-			width: 100%;
+		.draws {
+			grid-area: draws;
+		}
+
+		.date {
+			grid-area: date;
+		}
+
+		.rate-ups {
+			grid-area: rate-ups;
+		}
+
+		// As tall as the date picker
+		.draws :global(input) {
+			box-sizing: border-box;
+			min-height: calc($unit * 5.5);
 		}
 	}
 
@@ -819,12 +837,11 @@
 		font-size: $font-small;
 	}
 
-	// Pool, season (or collab) and draws in equal columns, labels lined up across the top;
-	// stacked on phones
+	// Pool and season (or collab) in equal columns, labels lined up across the
+	// top; stacked on phones
 	.settings {
 		display: grid;
-		// Draws holds at most five digits and its stepper; the menus share the rest
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) calc($unit * 14);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		align-items: start;
 		gap: $unit-2x;
 
@@ -838,8 +855,7 @@
 
 		// As tall as the date picker above them
 		.pool :global([data-select-trigger]),
-		.season :global([data-select-trigger]),
-		.draws :global(input) {
+		.season :global([data-select-trigger]) {
 			box-sizing: border-box;
 			min-height: calc($unit * 5.5);
 		}
