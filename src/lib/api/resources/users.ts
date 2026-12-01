@@ -15,6 +15,7 @@ export interface UserUpdateParams {
 	youtube?: string | undefined
 	collectionPrivacy?: number | undefined
 	importWeapons?: boolean | undefined
+	sparkCapture?: boolean | undefined
 	defaultImportVisibility?: number | undefined
 	simplePortraits?: boolean | undefined
 	defaultRepView?: string | undefined
@@ -40,6 +41,7 @@ export interface UserResponse {
 	youtube?: string
 	collectionPrivacy?: number
 	importWeapons?: boolean
+	sparkCapture?: boolean
 	defaultImportVisibility?: number
 	simplePortraits?: boolean
 	defaultRepView?: string
@@ -67,6 +69,7 @@ export const users = {
 			youtube?: string | undefined
 			collection_privacy?: number | undefined
 			import_weapons?: boolean | undefined
+			spark_capture?: boolean | undefined
 			default_import_visibility?: number | undefined
 			simple_portraits?: boolean | undefined
 			default_rep_view?: string | undefined
@@ -88,6 +91,7 @@ export const users = {
 		if (params.collectionPrivacy !== undefined)
 			updates.collection_privacy = params.collectionPrivacy
 		if (params.importWeapons !== undefined) updates.import_weapons = params.importWeapons
+		if (params.sparkCapture !== undefined) updates.spark_capture = params.sparkCapture
 		if (params.defaultImportVisibility !== undefined)
 			updates.default_import_visibility = params.defaultImportVisibility
 		if (params.simplePortraits !== undefined) updates.simple_portraits = params.simplePortraits
@@ -111,6 +115,7 @@ export const users = {
 			youtube: result.youtube,
 			collectionPrivacy: result.collectionPrivacy,
 			importWeapons: result.importWeapons,
+			sparkCapture: result.sparkCapture,
 			defaultImportVisibility: result.defaultImportVisibility,
 			simplePortraits: result.simplePortraits,
 			defaultRepView: result.defaultRepView,

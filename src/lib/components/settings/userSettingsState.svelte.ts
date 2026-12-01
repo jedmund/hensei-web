@@ -85,6 +85,7 @@ export class UserSettingsState implements SettingsFormValues {
 	collectionPrivacy = $state(1) // 1 = Everyone (1-based to avoid JS falsy 0)
 	showCrewGamertag = $state(false)
 	importWeapons = $state(true)
+	sparkCapture = $state(true)
 	defaultImportVisibility = $state(1)
 
 	/** Whether the form has been populated from the API */
@@ -164,6 +165,7 @@ export class UserSettingsState implements SettingsFormValues {
 			collectionPrivacy: this.collectionPrivacy,
 			showCrewGamertag: this.showCrewGamertag,
 			importWeapons: this.importWeapons,
+			sparkCapture: this.sparkCapture,
 			defaultImportVisibility: this.defaultImportVisibility,
 			simplePortraits: this.simplePortraits,
 			defaultRepView: this.defaultRepView,

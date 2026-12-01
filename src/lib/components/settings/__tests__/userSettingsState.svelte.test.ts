@@ -307,6 +307,7 @@ describe('UserSettingsState', () => {
 				showCrewGamertag: false,
 				collectionPrivacy: 1,
 				importWeapons: true,
+				sparkCapture: true,
 				defaultImportVisibility: 1,
 				simplePortraits: false,
 				defaultRepView: 'weapons',

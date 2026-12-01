@@ -196,6 +196,7 @@
 						collectionPrivacy={form.collectionPrivacy}
 						showCrewGamertag={form.showCrewGamertag}
 						importWeapons={form.importWeapons}
+						sparkCapture={form.sparkCapture}
 						defaultImportVisibility={form.defaultImportVisibility}
 						isInCrew={form.isInCrew}
 						crewGamertag={form.crewGamertag}
@@ -205,6 +206,7 @@
 						}}
 						onShowCrewGamertagChange={(v) => (form.showCrewGamertag = v)}
 						onImportWeaponsChange={(v) => (form.importWeapons = v)}
+						onSparkCaptureChange={(v) => (form.sparkCapture = v)}
 						onDefaultImportVisibilityChange={(v) => {
 							if (v !== undefined) form.defaultImportVisibility = v
 						}}

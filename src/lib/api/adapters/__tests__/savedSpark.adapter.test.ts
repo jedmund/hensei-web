@@ -236,6 +236,27 @@ describe('SavedSparkAdapter', () => {
 		expect(result.sparkedMarks).toEqual([])
 	})
 
+	it('sends the version a spark was loaded at, so a stale save is refused', async () => {
+		respond({ spark: { ...apiSpark, lock_version: 4 } })
+
+		const result = await adapter.update('spark-1', spark, '2026-11-20', { lockVersion: 3 })
+
+		expect(JSON.parse(lastCall()[1].body as string).spark.lock_version).toBe(3)
+		expect(result.lockVersion).toBe(4)
+	})
+
+	it('reports a spark changed since it was loaded as a conflict', async () => {
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: false,
+			status: 409,
+			json: async () => ({ message: 'This spark changed since it was loaded' })
+		})
+
+		await expect(
+			adapter.update('spark-1', spark, '2026-11-20', { lockVersion: 3 })
+		).rejects.toMatchObject({ status: 409 })
+	})
+
 	it('deletes a spark', async () => {
 		respond(undefined, 204)
 

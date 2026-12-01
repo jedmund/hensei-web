@@ -11,6 +11,7 @@ export interface UserCookie {
 	youtube?: string
 	collectionPrivacy?: number
 	importWeapons?: boolean
+	sparkCapture?: boolean
 	defaultImportVisibility?: number
 	simplePortraits?: boolean
 	defaultRepView?: string

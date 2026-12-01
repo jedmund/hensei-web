@@ -28,6 +28,7 @@ interface ApiUserResponse {
 	collectionAccessible?: boolean // transformed from collection_accessible (only present when ?check_collection=true)
 	supportSummonsAccessible?: boolean // transformed from support_summons_accessible (only present when ?check_support_summons=true)
 	importWeapons?: boolean // transformed from import_weapons
+	sparkCapture?: boolean // transformed from spark_capture
 	defaultImportVisibility?: number // transformed from default_import_visibility
 	simplePortraits?: boolean // transformed from simple_portraits
 	defaultRepView?: string // transformed from default_rep_view
@@ -67,6 +68,7 @@ export interface UserInfo {
 	collectionAccessible?: boolean
 	supportSummonsAccessible?: boolean
 	importWeapons?: boolean
+	sparkCapture?: boolean
 	defaultImportVisibility?: number
 	simplePortraits?: boolean
 	defaultRepView?: string
@@ -139,6 +141,7 @@ function transformUserResponse(apiUser: ApiUserResponse): UserInfo {
 		collectionAccessible: apiUser.collectionAccessible,
 		supportSummonsAccessible: apiUser.supportSummonsAccessible,
 		importWeapons: apiUser.importWeapons,
+		sparkCapture: apiUser.sparkCapture,
 		defaultImportVisibility: apiUser.defaultImportVisibility,
 		simplePortraits: apiUser.simplePortraits,
 		defaultRepView: apiUser.defaultRepView,

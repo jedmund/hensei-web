@@ -35,6 +35,7 @@ export interface SettingsFormValues {
 	collectionPrivacy: number
 	showCrewGamertag: boolean
 	importWeapons: boolean
+	sparkCapture: boolean
 	defaultImportVisibility: number
 	simplePortraits: boolean
 	defaultRepView: string
@@ -76,6 +77,7 @@ export function formValuesFromUser(
 		collectionPrivacy: data.collectionPrivacy ?? 1,
 		showCrewGamertag: data.showCrewGamertag ?? false,
 		importWeapons: data.importWeapons ?? true,
+		sparkCapture: data.sparkCapture ?? true,
 		defaultImportVisibility: data.defaultImportVisibility ?? 1,
 		simplePortraits: data.simplePortraits ?? false,
 		defaultRepView: data.defaultRepView ?? 'weapons',
@@ -132,6 +134,7 @@ export function buildUpdateParams(values: SettingsSaveValues): UserUpdateParams 
 		showCrewGamertag: values.showCrewGamertag,
 		collectionPrivacy: values.collectionPrivacy,
 		importWeapons: values.importWeapons,
+		sparkCapture: values.sparkCapture,
 		defaultImportVisibility: values.defaultImportVisibility,
 		simplePortraits: values.simplePortraits,
 		defaultRepView: values.defaultRepView,
@@ -154,6 +157,7 @@ export function buildUserCookie(response: UserResponse, bahamut: boolean): UserC
 		showCrewGamertag: response.showCrewGamertag,
 		collectionPrivacy: response.collectionPrivacy,
 		importWeapons: response.importWeapons,
+		sparkCapture: response.sparkCapture,
 		defaultImportVisibility: response.defaultImportVisibility,
 		simplePortraits: response.simplePortraits,
 		defaultRepView: response.defaultRepView
@@ -186,6 +190,7 @@ export function patchCachedUser(
 		collectionPrivacy: values.collectionPrivacy,
 		showCrewGamertag: values.showCrewGamertag,
 		importWeapons: values.importWeapons,
+		sparkCapture: values.sparkCapture,
 		defaultImportVisibility: values.defaultImportVisibility,
 		simplePortraits: values.simplePortraits,
 		defaultRepView: values.defaultRepView,

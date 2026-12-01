@@ -9,6 +9,8 @@
 		collectionPrivacy: number
 		showCrewGamertag: boolean
 		importWeapons: boolean
+		/** The extension builds sparks from the player's draws */
+		sparkCapture: boolean
 		defaultImportVisibility: number
 		isInCrew: boolean
 		crewGamertag?: string
@@ -16,6 +18,7 @@
 		onCollectionPrivacyChange: (value: number | undefined) => void
 		onShowCrewGamertagChange: (value: boolean) => void
 		onImportWeaponsChange: (value: boolean) => void
+		onSparkCaptureChange: (value: boolean) => void
 		onDefaultImportVisibilityChange: (value: number | undefined) => void
 	}
 
@@ -23,6 +26,7 @@
 		collectionPrivacy,
 		showCrewGamertag,
 		importWeapons,
+		sparkCapture,
 		defaultImportVisibility,
 		isInCrew,
 		crewGamertag,
@@ -30,6 +34,7 @@
 		onCollectionPrivacyChange,
 		onShowCrewGamertagChange,
 		onImportWeaponsChange,
+		onSparkCaptureChange,
 		onDefaultImportVisibilityChange
 	}: Props = $props()
 
@@ -107,6 +112,18 @@
 					name="import-weapons"
 					{element}
 					onCheckedChange={onImportWeaponsChange}
+				/>
+			{/snippet}
+		</SettingsRow>
+
+		<!-- Spark capture: the extension sends draws to build sparks (GBF-329) -->
+		<SettingsRow title={m.settings_spark_capture()} subtitle={m.settings_spark_capture_subtitle()}>
+			{#snippet control()}
+				<Switch
+					checked={sparkCapture}
+					name="spark-capture"
+					{element}
+					onCheckedChange={onSparkCaptureChange}
 				/>
 			{/snippet}
 		</SettingsRow>
