@@ -12,7 +12,7 @@ export const SPARK_COLUMN_HEADINGS: Record<SparkColumn, () => string> = {
 
 /**
  * A saved spark's name: its date, then its season and pool in full, e.g.
- * "11/15/2026 Halloween Flash Gala". A season alone is on the Premium Gala;
+ * "11/15/2026 Halloween Flash Gala". A season alone is on the Premium Draw;
  * with neither, the date stands alone. Without a date, just the gacha.
  */
 export function savedSparkName(

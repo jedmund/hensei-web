@@ -8,16 +8,16 @@ describe('savedSparkName', () => {
 		expect(savedSparkName('2026-11-15', 'flash', 'halloween', 'en-US')).toBe(
 			'11/15/2026 Halloween Flash Gala'
 		)
-		expect(savedSparkName('2026-11-15', 'premium', null, 'en-US')).toBe('11/15/2026 Premium Gala')
+		expect(savedSparkName('2026-11-15', 'premium', null, 'en-US')).toBe('11/15/2026 Premium Draw')
 		expect(savedSparkName('2026-11-15', 'collab', null, 'en-US')).toBe('11/15/2026 Collab Gacha')
 		expect(savedSparkName('2026-11-15', 'classic_ii', null, 'en-US')).toBe(
 			'11/15/2026 Classic II Gacha'
 		)
 	})
 
-	it('puts a season alone on the Premium Gala, and stands a date alone', () => {
+	it('puts a season alone on the Premium Draw, and stands a date alone', () => {
 		expect(savedSparkName('2026-11-15', null, 'summer', 'en-US')).toBe(
-			'11/15/2026 Summer Premium Gala'
+			'11/15/2026 Summer Premium Draw'
 		)
 		expect(savedSparkName('2026-11-15', null, null, 'en-US')).toBe('11/15/2026')
 	})
