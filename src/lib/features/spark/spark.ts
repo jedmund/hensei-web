@@ -10,6 +10,8 @@
  */
 
 import {
+	COLLAB_POOL,
+	collabsOn,
 	SPARK_POOLS,
 	SPARK_SEASONS,
 	findPromotion,
@@ -39,6 +41,8 @@ export interface Spark {
 	/** The gacha it was on: a pool from SPARK_POOLS and a season from SPARK_SEASONS */
 	pool: string | null
 	season: string | null
+	/** On the Collab pool, the collab event it was on, by id */
+	collab: string | null
 }
 
 /** More than anyone draws in one spark, and keeps links and renders bounded */
@@ -54,7 +58,8 @@ export const emptySpark = (): Spark => ({
 	draws: DEFAULT_DRAWS,
 	date: null,
 	pool: null,
-	season: null
+	season: null,
+	collab: null
 })
 
 // URL keys for each column, and the shape of the ids it holds: weapons
@@ -119,6 +124,8 @@ function readMarks(value: string | null, spark: Spark): SparkMark[] {
 	return sortMarks(marks)
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 /** A real day written as YYYY-MM-DD */
 function isDate(value: string): boolean {
 	const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/)
@@ -145,13 +152,16 @@ export function readSpark(params: URLSearchParams): Spark {
 	// Only pools that run seasons keep one
 	const season = findPromotion(SPARK_SEASONS, params.get('season'))?.value ?? null
 	spark.season = poolTakesSeason(spark.pool) ? season : null
+	// Only the Collab pool keeps a collab
+	const collab = params.get('collab') ?? ''
+	spark.collab = spark.pool === COLLAB_POOL && UUID.test(collab) ? collab.toLowerCase() : null
 	return spark
 }
 
 /**
  * Query string for a spark, in a fixed order; empty values are left out. The
- * values are digits and commas, which need no escaping, so commas stay
- * readable in links.
+ * values are digits, commas and an id's letters and hyphens, which need no
+ * escaping, so commas stay readable in links.
  */
 export function writeSpark(spark: Spark): string {
 	const parts: string[] = []
@@ -167,6 +177,7 @@ export function writeSpark(spark: Spark): string {
 	if (spark.date) parts.push(`date=${spark.date}`)
 	if (spark.pool) parts.push(`pool=${spark.pool}`)
 	if (spark.season) parts.push(`season=${spark.season}`)
+	if (spark.collab) parts.push(`collab=${spark.collab}`)
 	return parts.join('&')
 }
 
@@ -352,6 +363,10 @@ export function resolveSpark(
 ): { spark: Spark; data: SparkRenderData } {
 	const columns = { characters: [], moons: [], summons: [] } as SparkRenderData['columns']
 	const cleaned: Spark = { ...spark, characters: [], moons: [], summons: [], sparked: [] }
+	// A collab no catalogue weapon names, or one that hadn't begun by the
+	// spark's date, is dropped
+	const collabs = cleaned.collab ? collabsOn([...byId.values()], cleaned.date) : []
+	if (!collabs.some((collab) => collab.id === cleaned.collab)) cleaned.collab = null
 	for (const column of SPARK_COLUMNS) {
 		spark[column].forEach((id, index) => {
 			const item = byId.get(id)

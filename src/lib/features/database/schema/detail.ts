@@ -87,7 +87,7 @@ function optionLabel(options: EnumOption[], value: unknown): string | undefined 
 }
 
 /** References that draw as a link to the record */
-const LINKED: ReferenceResource[] = ['character', 'weapon', 'raidGroup', 'job']
+const LINKED: ReferenceResource[] = ['character', 'weapon', 'raidGroup', 'job', 'collabEvent']
 
 /** A reference's display name */
 function referenceName<Row, Full>(field: Field<Row, Full>, ref: unknown): string | undefined {

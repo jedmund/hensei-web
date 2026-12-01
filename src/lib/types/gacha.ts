@@ -23,6 +23,15 @@ export interface CatalogueItem {
 	count?: string
 	/** ISO date the item was released, when known */
 	release_date?: string | null
+	/** The collab whose gacha draws a collab-only weapon */
+	collab?: CatalogueCollab | null
+}
+/** A collab event, as the catalogue names it on its weapons */
+export interface CatalogueCollab {
+	id: string
+	name: { en: string | null; ja: string | null }
+	/** ISO time the collab began */
+	starts_at: string | null
 }
 export interface GachaConfiguration {
 	mode: string

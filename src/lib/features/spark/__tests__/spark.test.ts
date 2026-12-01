@@ -44,6 +44,16 @@ describe('spark links', () => {
 		expect(readSpark(new URLSearchParams(query))).toEqual(original)
 	})
 
+	it('keeps a collab on the Collab pool only', () => {
+		const collab = '0b7c6a52-6f33-4c8e-9d3a-1f2e3d4c5b6a'
+		const query = writeSpark(spark({ pool: 'collab', collab }))
+		expect(query).toBe(`pool=collab&collab=${collab}`)
+		expect(readSpark(new URLSearchParams(query)).collab).toBe(collab)
+		expect(readSpark(new URLSearchParams({ pool: 'flash', collab })).collab).toBeNull()
+		expect(readSpark(new URLSearchParams({ collab })).collab).toBeNull()
+		expect(readSpark(new URLSearchParams({ pool: 'collab', collab: 'bleach' })).collab).toBeNull()
+	})
+
 	it('drops unknown pools and seasons, and seasons on pools without them', () => {
 		expect(readSpark(new URLSearchParams({ pool: 'gala', season: 'spring' }))).toMatchObject({
 			pool: null,
@@ -303,6 +313,21 @@ describe('resolveSpark', () => {
 		expect(cleaned.characters).toEqual([A, C])
 		expect(cleaned.sparked).toEqual([{ column: 'characters', index: 1 }])
 		expect(data.columns.characters.map((item) => item.granblue_id)).toEqual([A, C])
+	})
+
+	it("drops a collab no item names, or one that hadn't begun by the date", () => {
+		const collab = {
+			id: 'bleach',
+			name: { en: 'BLEACH', ja: null },
+			starts_at: '2026-07-22T08:00:00Z'
+		}
+		const items = new Map([[A, { granblue_id: A, collab } as CatalogueItem]])
+		const resolve = (id: string, date: string | null = null) =>
+			resolveSpark(spark({ pool: 'collab', collab: id, date }), items).spark.collab
+		expect(resolve('bleach')).toBe('bleach')
+		expect(resolve('bleach', '2026-07-22')).toBe('bleach')
+		expect(resolve('bleach', '2026-07-21')).toBeNull()
+		expect(resolve('negima')).toBeNull()
 	})
 })
 

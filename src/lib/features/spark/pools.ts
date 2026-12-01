@@ -3,7 +3,8 @@
  * the spark was on. An item is offered the way the gacha simulator decides
  * it (GachaSimulation::Configuration.eligible?): ordinary Premium items are in
  * every pool but Classic, limited items only in their own pool or season, and
- * Classic pools hold only their own items.
+ * Classic pools hold only their own items. A Collab pool narrowed to one
+ * collab offers only that collab's items besides the ordinary ones.
  *
  * It also follows the spark's date: nothing released after it, and each
  * Classic pool only from the day it opened. Before then, its items were
@@ -12,7 +13,7 @@
 
 import { m } from '$lib/paraglide/messages'
 import { Promotion } from '$lib/types/enums'
-import type { CatalogueItem } from '$lib/types/gacha'
+import type { CatalogueCollab, CatalogueItem } from '$lib/types/gacha'
 
 export interface SparkPromotion {
 	value: string
@@ -78,6 +79,9 @@ export const SPARK_SEASONS: SparkPromotion[] = [
 	season('formal', m.gacha_formal, Promotion.Formal)
 ]
 
+/** The pool whose gacha runs one collab at a time */
+export const COLLAB_POOL = 'collab'
+
 const CLASSIC = new Set([Promotion.Classic, Promotion.ClassicII, Promotion.ClassicIII])
 
 /** The day each Classic pool opened (YYYY-MM-DD, as spark dates are) */
@@ -128,14 +132,17 @@ export function poolTakesSeason(pool: string | null | undefined): boolean {
 /**
  * Whether an item can be drawn from a pool and season on a date. No pool and
  * no season offers everything; a season with no pool means the Premium
- * pool's season.
+ * pool's season. On the Collab pool, a chosen collab leaves out every other
+ * collab's items.
  */
 export function inPool(
 	item: CatalogueItem,
 	pool: string | null | undefined,
 	season?: string | null,
-	date?: string | null
+	date?: string | null,
+	collab?: string | null
 ): boolean {
+	if (pool === COLLAB_POOL && collab && item.collab && item.collab.id !== collab) return false
 	const promotions = promotionsOn(item, date)
 	const seasonEntry = poolTakesSeason(pool) ? findPromotion(SPARK_SEASONS, season) : undefined
 	const poolEntry = findPromotion(SPARK_POOLS, pool) ?? (seasonEntry ? SPARK_POOLS[0] : undefined)
@@ -143,4 +150,32 @@ export function inPool(
 	if (promotions.includes(poolEntry.promotion)) return true
 	if (seasonEntry && promotions.includes(seasonEntry.promotion)) return true
 	return !CLASSIC.has(poolEntry.promotion) && promotions.includes(Promotion.Premium)
+}
+
+/** The game's day (JST) a collab began, as YYYY-MM-DD */
+function collabStartDay(collab: CatalogueCollab): string | null {
+	if (!collab.starts_at) return null
+	const time = Date.parse(collab.starts_at)
+	if (Number.isNaN(time)) return null
+	return new Date(time + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
+}
+
+/**
+ * The collabs the catalogue's weapons name, newest first: those that had
+ * begun by the date, or all of them with no date
+ */
+export function collabsOn(
+	items: readonly CatalogueItem[],
+	date: string | null | undefined
+): CatalogueCollab[] {
+	const byId = new Map<string, CatalogueCollab>()
+	for (const item of items) {
+		if (item.collab && !byId.has(item.collab.id)) byId.set(item.collab.id, item.collab)
+	}
+	return [...byId.values()]
+		.filter((collab) => {
+			const start = collabStartDay(collab)
+			return !date || !start || start <= date
+		})
+		.sort((a, b) => (b.starts_at ?? '').localeCompare(a.starts_at ?? ''))
 }

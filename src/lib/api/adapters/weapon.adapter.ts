@@ -108,6 +108,8 @@ export interface Weapon {
 	}
 	// Forge chain fields (from :grid and :full views)
 	forgeOrder?: number | null
+	/** The collab a Collab-only weapon belongs to (:full view) */
+	collabEvent?: { id: string; name: { en?: string; ja?: string }; startsAt: string } | null
 	forgedFrom?: { id: string; granblueId: string; name: { en?: string; ja?: string } } | null
 	// Element variant IDs: maps element number (as string key) to variant game ID
 	elementVariantIds?: Record<string, string> | null

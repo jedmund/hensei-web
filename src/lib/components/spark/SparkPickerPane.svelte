@@ -36,8 +36,13 @@
 		drag: SparkDrag
 		/** The tab to open on: summons from a summon slot, characters otherwise */
 		initialTab?: 'character' | 'summon'
-		/** The spark's pool, season and date, to show only what the gacha offered; read live */
-		pool: () => { pool: string | null; season: string | null; date: string | null }
+		/** The spark's pool, season, collab and date, to show only what the gacha offered; read live */
+		pool: () => {
+			pool: string | null
+			season: string | null
+			date: string | null
+			collab: string | null
+		}
 		/** The viewer's element, which colors the keyboard selection; read live */
 		userElement?: () => string | undefined
 	}
@@ -90,7 +95,7 @@
 				(item) =>
 					gachaItemKind(item) === kind &&
 					releasedBy(item, pool().date) &&
-					inPool(item, pool().pool, pool().season, pool().date) &&
+					inPool(item, pool().pool, pool().season, pool().date, pool().collab) &&
 					(elements.length === 0 || elements.includes(item.element)) &&
 					gachaItemMatches(item, q)
 			)
@@ -111,7 +116,16 @@
 	// starts again from the first result. Keyed on those, not on the results, which are rebuilt whenever
 	// the spark changes (e.g. after each add) and would pull the selection back.
 	const searchKey = $derived(
-		JSON.stringify([query, tab, elements, pool().pool, pool().season, pool().date, loading()])
+		JSON.stringify([
+			query,
+			tab,
+			elements,
+			pool().pool,
+			pool().season,
+			pool().date,
+			pool().collab,
+			loading()
+		])
 	)
 	$effect(() => {
 		void searchKey
