@@ -142,7 +142,8 @@ export function inPool(
 	date?: string | null,
 	collab?: string | null
 ): boolean {
-	if (pool === COLLAB_POOL && collab && item.collab && item.collab.id !== collab) return false
+	// The Collab pool draws one collab's items; until one is chosen, none
+	if (pool === COLLAB_POOL && item.collab && item.collab.id !== collab) return false
 	const promotions = promotionsOn(item, date)
 	const seasonEntry = poolTakesSeason(pool) ? findPromotion(SPARK_SEASONS, season) : undefined
 	const poolEntry = findPromotion(SPARK_POOLS, pool) ?? (seasonEntry ? SPARK_POOLS[0] : undefined)

@@ -109,8 +109,9 @@ describe('collabs', () => {
 		expect(inPool(ordinary, 'collab', null, null, 'bleach')).toBe(true)
 	})
 
-	it('offers every collab with none chosen, and ignores a collab on other pools', () => {
-		expect(inPool(weapon(slime), 'collab')).toBe(true)
+	it('offers no collab with none chosen, and ignores a collab on other pools', () => {
+		expect(inPool(weapon(slime), 'collab')).toBe(false)
+		expect(inPool(ordinary, 'collab')).toBe(true)
 		expect(inPool(weapon(slime), null, null, null, 'bleach')).toBe(true)
 	})
 
