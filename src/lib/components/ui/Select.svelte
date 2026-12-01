@@ -288,6 +288,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: $unit-half;
+		// A fieldset is as wide as its content by default; let a long label
+		// truncate in a narrow container instead of widening it
+		min-width: 0;
 
 		&.full {
 			width: 100%;
@@ -348,6 +351,7 @@
 
 		.text {
 			flex: 1;
+			min-width: 0;
 			text-align: left;
 			white-space: nowrap;
 			overflow: hidden;
