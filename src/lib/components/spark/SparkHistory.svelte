@@ -3,7 +3,13 @@
 <script lang="ts">
 	import Icon from '$lib/components/Icon.svelte'
 	import Tooltip from '$lib/components/ui/Tooltip.svelte'
-	import { drawnSsrCount, savedSparkName, sparkRate } from '$lib/features/spark/labels'
+	import ceruleanSpark from '$src/assets/icons/cerulean-spark.svg'
+	import {
+		drawnSsrCount,
+		reachedSpark,
+		savedSparkName,
+		sparkRate
+	} from '$lib/features/spark/labels'
 	import { SPARK_COLUMNS } from '$lib/features/spark/spark'
 	import { m } from '$lib/paraglide/messages'
 	import { getLocale } from '$lib/paraglide/runtime'
@@ -56,9 +62,14 @@
 			<li>
 				<button type="button" class="entry" onclick={() => onOpen(saved)}>
 					<span class="summary">
-						<span class="entry-title"
-							>{savedSparkName(saved.sparkDate, saved.pool, saved.season, getLocale())}</span
-						>
+						<span class="entry-title">
+							<span class="name"
+								>{savedSparkName(saved.sparkDate, saved.pool, saved.season, getLocale())}</span
+							>
+							{#if reachedSpark(data)}
+								<img class="sparked" src={ceruleanSpark} alt={m.spark_sparked()} />
+							{/if}
+						</span>
 						<span class="entry-meta">
 							{[
 								m.gacha_log_draws({ draws: count(saved.draws) }),
@@ -169,7 +180,21 @@
 	}
 
 	.entry-title {
+		display: flex;
+		align-items: center;
+		gap: $unit-half;
 		font-weight: $medium;
+	}
+
+	.name {
+		min-width: 0;
+	}
+
+	// The board's Sparked badge, at the title's size
+	.sparked {
+		flex-shrink: 0;
+		width: $unit-2x;
+		height: $unit-2x;
 	}
 
 	.entry-meta {
