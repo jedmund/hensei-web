@@ -1,6 +1,6 @@
 import { m } from '$lib/paraglide/messages'
 import { findPromotion, SPARK_POOLS, SPARK_SEASONS } from '$lib/features/spark/pools'
-import type { SparkColumn } from '$lib/features/spark/spark'
+import { DRAWS_PER_SPARK, type SparkColumn } from '$lib/features/spark/spark'
 import type { SparkRenderData } from '$lib/types/spark'
 
 /** Each column's heading, on the page and in the image */
@@ -41,6 +41,11 @@ export function drawnSsrCount(data: SparkRenderData): number {
 	const total =
 		data.columns.characters.length + data.columns.moons.length + data.columns.summons.length
 	return total - data.sparked.length
+}
+
+/** A spark that reached a spark: an item marked sparked, and the draws for one */
+export function reachedSpark(data: SparkRenderData): boolean {
+	return data.sparked.length > 0 && data.draws >= DRAWS_PER_SPARK
 }
 
 /** SSRs drawn over draws, as a percentage */
