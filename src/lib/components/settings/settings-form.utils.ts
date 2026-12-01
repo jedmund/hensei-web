@@ -77,7 +77,7 @@ export function formValuesFromUser(
 		collectionPrivacy: data.collectionPrivacy ?? 1,
 		showCrewGamertag: data.showCrewGamertag ?? false,
 		importWeapons: data.importWeapons ?? true,
-		sparkCapture: data.sparkCapture ?? false,
+		sparkCapture: data.sparkCapture ?? true,
 		defaultImportVisibility: data.defaultImportVisibility ?? 1,
 		simplePortraits: data.simplePortraits ?? false,
 		defaultRepView: data.defaultRepView ?? 'weapons',
