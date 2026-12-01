@@ -27,7 +27,6 @@
 		savedSparkAdapter,
 		todaySparkDate
 	} from '$lib/api/adapters/savedSpark.adapter'
-	import { AuthenticationError, ValidationError } from '$lib/api/adapters/errors'
 	import SparkHistory from '$lib/components/spark/SparkHistory.svelte'
 	import SparkResultDialog from '$lib/components/spark/SparkResultDialog.svelte'
 	import type { SavedSpark } from '$lib/types/api/savedSpark'
@@ -165,6 +164,13 @@
 			undefined
 	)
 	let savedId = $state<string | null>(null)
+	// The saved spark as it was loaded or last saved, and its version: a save
+	// sends the version, and a spark the extension added draws to since is a
+	// conflict rather than overwritten
+	let loadedSpark = $state<Spark | null>(null)
+	let savedLockVersion = $state<number | undefined>(undefined)
+	// Whether the spark being edited is one the extension is still building
+	let editingInProgress = $state(false)
 	let saving = $state(false)
 	let confirmingClear = $state(false)
 	// Pool and season fold away on phones until asked for; desktop
@@ -231,6 +237,14 @@
 		if (!window.matchMedia(MOBILE_QUERY).matches) openPicker()
 		const userId = page.data.account?.userId
 		if (userId) void loadSaved(1)
+		// The extension links a spark it's building as ?saved=<id>
+		const openId = page.url.searchParams.get('saved')
+		if (userId && openId) {
+			savedSparkAdapter
+				.get(openId)
+				.then(editSaved)
+				.catch(() => toast.error(m.spark_open_failed()))
+		}
 		if (userId) {
 			collectionAdapter
 				.getCollectedCharacterGranblueIds(userId)
@@ -320,9 +334,11 @@
 	/** Saved sparks load 15 at a time as the list scrolls */
 	const SAVED_PER_PAGE = 15
 
-	// Newest spark date first, as the API lists them
+	// Sparks still being drawn first, then newest spark date first, as the API lists them
 	const bySparkDate = (a: SavedSpark, b: SavedSpark) =>
-		b.sparkDate.localeCompare(a.sparkDate) || b.createdAt.localeCompare(a.createdAt)
+		Number(b.inProgress ?? false) - Number(a.inProgress ?? false) ||
+		b.sparkDate.localeCompare(a.sparkDate) ||
+		b.createdAt.localeCompare(a.createdAt)
 
 	async function loadSaved(pageNumber: number) {
 		loadingSaved = true
@@ -351,18 +367,26 @@
 		saving = true
 		try {
 			const row = savedId
-				? await savedSparkAdapter.update(savedId, spark, sparkDate)
+				? await savedSparkAdapter.update(savedId, spark, sparkDate, {
+						lockVersion: savedLockVersion
+					})
 				: await savedSparkAdapter.create(spark, sparkDate)
 			savedId = row.id
+			loadedSpark = spark
+			savedLockVersion = row.lockVersion
 			saved = [row, ...saved.filter((entry) => entry.id !== row.id)].sort(bySparkDate)
 			await addNewCharacters()
 		} catch (error) {
-			// The API names the fields it rejected; only the date is the player's to fix
+			// Adapters throw plain AdapterError objects, so the status tells them
+			// apart. The API names the fields it rejected; only the date is the
+			// player's to fix.
+			const { status, details } = (error ?? {}) as { status?: number; details?: unknown }
 			const errors =
-				error instanceof ValidationError
-					? (error.details as { errors?: Record<string, string[]> } | undefined)?.errors
+				status === 422
+					? (details as { errors?: Record<string, string[]> } | undefined)?.errors
 					: undefined
-			if (error instanceof AuthenticationError) toast.error(m.spark_sign_in_again())
+			if (status === 409 && savedId) await reloadChanged(savedId)
+			else if (status === 401) toast.error(m.spark_sign_in_again())
 			else toast.error(errors?.spark_date ? m.spark_date_invalid() : m.spark_save_failed())
 		} finally {
 			saving = false
@@ -394,21 +418,100 @@
 		}
 	}
 
-	/** Load a saved spark into the maker to change it */
-	function editSaved(row: SavedSpark) {
+	/** Put a saved spark on the board, as it is now on the account */
+	function loadRow(row: SavedSpark) {
 		const loaded = fromSavedSpark(row)
 		spark = loaded.spark
 		drawsInput = loaded.spark.draws
 		savedId = row.id
+		loadedSpark = loaded.spark
+		savedLockVersion = row.lockVersion
+		editingInProgress = row.inProgress ?? false
+	}
+
+	/** Load a saved spark into the maker to change it */
+	function editSaved(row: SavedSpark) {
+		loadRow(row)
 		viewingOpen = false
 		window.scrollTo({ top: 0, behavior: 'smooth' })
 	}
+
+	/** Keep a fetched row in the list, and in the dialog if it's open there */
+	function replaceRow(row: SavedSpark) {
+		saved = saved.map((entry) => (entry.id === row.id ? row : entry))
+		if (viewing?.id === row.id) viewing = row
+	}
+
+	/**
+	 * The extension added draws while this spark was open with changes: the
+	 * save would have erased them, so the spark is loaded as it is now
+	 */
+	async function reloadChanged(id: string) {
+		try {
+			const row = await savedSparkAdapter.get(id)
+			loadRow(row)
+			replaceRow(row)
+			toast.error(m.spark_changed_reloaded())
+		} catch {
+			toast.error(m.spark_save_failed())
+		}
+	}
+
+	// The saved row being edited, as last fetched
+	const editingRow = $derived(saved.find((row) => row.id === savedId))
+
+	// Whether the board differs from the saved spark it was loaded from, read
+	// as the catalogue resolves both so cleaning up a link isn't an edit
+	const edited = $derived(
+		!loadedSpark ||
+			writeSpark(resolveSpark(spark, byId).spark) !==
+				writeSpark(resolveSpark(loadedSpark, byId).spark)
+	)
+
+	// Sparks the extension is building update as the player draws: while the
+	// tab is visible, the open spark and the list's in-progress rows are
+	// fetched again every few seconds
+	const LIVE_INTERVAL = 5000
+	const liveIds = $derived(
+		[
+			...new Set([
+				...saved.filter((row) => row.inProgress).map((row) => row.id),
+				...(savedId && editingInProgress ? [savedId] : [])
+			])
+		].join(',')
+	)
+	$effect(() => {
+		const ids = liveIds ? liveIds.split(',') : []
+		if (ids.length === 0) return
+		let stopped = false
+		const refresh = async () => {
+			if (document.visibilityState !== 'visible') return
+			for (const id of ids) {
+				const row = await savedSparkAdapter.get(id).catch(() => null)
+				if (stopped || !row) continue
+				replaceRow(row)
+				if (row.id !== savedId) continue
+				// New draws show on the board unless the player has changes of
+				// their own; saving those reports the conflict and reloads
+				if (row.lockVersion !== savedLockVersion && !edited) loadRow(row)
+				else editingInProgress = row.inProgress ?? false
+			}
+		}
+		const timer = setInterval(() => void refresh(), LIVE_INTERVAL)
+		return () => {
+			stopped = true
+			clearInterval(timer)
+		}
+	})
 
 	async function deleteSaved(row: SavedSpark) {
 		try {
 			await savedSparkAdapter.destroy(row.id)
 			saved = saved.filter((entry) => entry.id !== row.id)
-			if (savedId === row.id) savedId = null
+			if (savedId === row.id) {
+				savedId = null
+				editingInProgress = false
+			}
 			toast.success(m.spark_deleted())
 		} catch {
 			toast.error(m.spark_delete_failed())
@@ -427,6 +530,9 @@
 			date: todaySparkDate()
 		}
 		savedId = null
+		loadedSpark = null
+		savedLockVersion = undefined
+		editingInProgress = false
 	}
 
 	function setDraws(value: string | number) {
@@ -665,6 +771,17 @@
 		{#if failure}
 			<p class="failure" role="alert">{failure}</p>
 		{/if}
+		<!-- A spark the extension is building: it updates as the player draws -->
+		{#if savedId && editingInProgress}
+			<p class="live-note">
+				{[
+					m.spark_in_progress_detail(),
+					...(editingRow?.missingDraws
+						? [m.spark_missing_draws({ count: editingRow.missingDraws })]
+						: [])
+				].join(' · ')}
+			</p>
+		{/if}
 	</div>
 {/snippet}
 
@@ -864,6 +981,12 @@
 	.failure {
 		margin: 0;
 		color: $error;
+		font-size: $font-small;
+	}
+
+	.live-note {
+		margin: 0;
+		color: var(--text-secondary);
 		font-size: $font-small;
 	}
 

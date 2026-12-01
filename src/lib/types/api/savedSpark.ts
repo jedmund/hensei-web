@@ -19,6 +19,17 @@ export interface SavedSpark {
 	season: string | null
 	/** On the Collab pool, the collab event it was on */
 	collabEventId: string | null
+	/**
+	 * A spark the extension builds from the player's draws (GBF-329): whether
+	 * its spark window is still open, when it ends, the game's spark points as
+	 * last seen, and how many draws were counted without their items
+	 */
+	inProgress?: boolean
+	endsAt?: string | null
+	gamePoints?: number | null
+	missingDraws?: number
+	/** Bumped on every change; sent back on save so a stale page can't overwrite draws */
+	lockVersion?: number
 	createdAt: string
 	updatedAt: string
 }

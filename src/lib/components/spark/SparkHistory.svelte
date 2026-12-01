@@ -71,10 +71,17 @@
 							{/if}
 						</span>
 						<span class="entry-meta">
+							<!-- A spark the extension is still building from the player's draws -->
+							{#if saved.inProgress}
+								<span class="live">{m.spark_in_progress()}</span> ·
+							{/if}
 							{[
 								m.gacha_log_draws({ draws: count(saved.draws) }),
 								sparkRate(data, getLocale()),
-								`${count(drawnSsrCount(data))} SSR`
+								`${count(drawnSsrCount(data))} SSR`,
+								...(saved.missingDraws
+									? [m.spark_missing_draws({ count: count(saved.missingDraws) })]
+									: [])
 							].join(' · ')}
 						</span>
 					</span>
@@ -200,6 +207,11 @@
 	.entry-meta {
 		font-size: $font-small;
 		color: var(--text-secondary);
+	}
+
+	.live {
+		color: var(--text-primary);
+		font-weight: $medium;
 	}
 
 	.thumbnails {

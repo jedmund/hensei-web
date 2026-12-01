@@ -113,17 +113,23 @@ export class SavedSparkAdapter extends BaseAdapter {
 		return response.spark
 	}
 
-	/** Replaces the saved spark's contents and date */
+	/**
+	 * Replaces the saved spark's contents and date. With the lockVersion it
+	 * was loaded at, a spark changed since (draws the extension added) is a
+	 * ConflictError instead of being overwritten.
+	 */
 	async update(
 		id: string,
 		spark: Spark,
 		sparkDate: string,
-		options?: RequestOptions
+		options?: RequestOptions & { lockVersion?: number }
 	): Promise<SavedSpark> {
+		const { lockVersion, ...rest } = options ?? {}
+		const payload = toSavedSparkPayload(spark, sparkDate)
 		const response = await this.request<{ spark: SavedSpark }>(`${BASE}/${id}`, {
-			...options,
+			...rest,
 			method: 'PATCH',
-			body: { spark: toSavedSparkPayload(spark, sparkDate) }
+			body: { spark: lockVersion === undefined ? payload : { ...payload, lockVersion } }
 		})
 		return response.spark
 	}
