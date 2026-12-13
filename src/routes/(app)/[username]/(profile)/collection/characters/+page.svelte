@@ -49,6 +49,7 @@
 	let raceFilters = $state<number[]>(initialFilters.race)
 	let proficiencyFilters = $state<number[]>(initialFilters.proficiency)
 	let genderFilters = $state<number[]>(initialFilters.gender)
+	let perpetuityFilters = $state<number[]>(initialFilters.perpetuity)
 	let searchQuery = $state('')
 	let unowned = $state(false)
 
@@ -66,6 +67,8 @@
 		race: raceFilters.length > 0 ? raceFilters : undefined,
 		proficiency: proficiencyFilters.length > 0 ? proficiencyFilters : undefined,
 		gender: genderFilters.length > 0 ? genderFilters : undefined,
+		// Missing characters have no ring, so the filter only applies to owned ones
+		perpetuity: !unowned && perpetuityFilters.length > 0 ? perpetuityFilters : undefined,
 		search: searchQuery.length > 0 ? searchQuery : undefined,
 		sort: sortBy,
 		unowned: unowned ? 'true' : undefined
@@ -121,6 +124,7 @@
 		raceFilters = filters.race
 		proficiencyFilters = filters.proficiency
 		genderFilters = filters.gender
+		perpetuityFilters = filters.perpetuity
 	}
 
 	// Persist filter state — owners only (don't pollute viewer's saved state on others' pages)
@@ -131,7 +135,8 @@
 			series: seriesFilters,
 			race: raceFilters,
 			proficiency: proficiencyFilters,
-			gender: genderFilters
+			gender: genderFilters,
+			perpetuity: perpetuityFilters
 		}
 		if (!data.isOwner) return
 		untrack(() => collectionFilters.setCharacters(filters))
@@ -192,6 +197,7 @@
 			bind:raceFilters
 			bind:proficiencyFilters
 			bind:genderFilters
+			bind:perpetuityFilters
 			bind:searchQuery
 			bind:sortBy={
 				() => sortBy, (sort: CollectionSortKey) => collectionFilters.setItemSort(data.isOwner, sort)
@@ -205,7 +211,8 @@
 				series: true,
 				race: true,
 				proficiency: true,
-				gender: true
+				gender: true,
+				perpetuity: !unowned
 			}}
 			showUnowned
 			element={userElement}

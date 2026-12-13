@@ -52,6 +52,8 @@ export interface CollectionFilterState {
 	race: number[]
 	proficiency: number[]
 	gender: number[]
+	/** Perpetuity Ring: 1 for ringed, 0 for not (owned characters only) */
+	perpetuity: number[]
 }
 
 export type CollectionFilterKey = keyof CollectionFilterState

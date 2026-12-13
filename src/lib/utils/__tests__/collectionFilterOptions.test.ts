@@ -28,8 +28,14 @@ describe('resolveFilterVisibility', () => {
 			series: true,
 			race: false,
 			proficiency: false,
-			gender: false
+			gender: false,
+			perpetuity: false
 		})
+	})
+
+	it('leaves the perpetuity filter off unless a page turns it on', () => {
+		expect(resolveFilterVisibility('character').perpetuity).toBe(false)
+		expect(resolveFilterVisibility('character', { perpetuity: true }).perpetuity).toBe(true)
 	})
 
 	it('lets explicit flags override the defaults', () => {
@@ -149,12 +155,18 @@ describe('splitFilterConfigs', () => {
 	it('keeps only visible groups, the first few inline and the rest under More', () => {
 		const { active, visible, more } = splitFilterConfigs(
 			configs,
-			resolveFilterVisibility('character')
+			resolveFilterVisibility('character', { perpetuity: true })
 		)
 		expect(active.map((c) => c.key)).toEqual(COLLECTION_FILTER_KEYS)
 		expect(visible.map((c) => c.key)).toEqual(['element', 'rarity', 'season'])
 		expect(visible).toHaveLength(MAX_VISIBLE_FILTERS)
-		expect(more.map((c) => c.key)).toEqual(['series', 'race', 'proficiency', 'gender'])
+		expect(more.map((c) => c.key)).toEqual([
+			'series',
+			'race',
+			'proficiency',
+			'gender',
+			'perpetuity'
+		])
 	})
 
 	it('has no overflow when few groups are visible', () => {
