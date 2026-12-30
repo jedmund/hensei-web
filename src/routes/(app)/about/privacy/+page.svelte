@@ -318,9 +318,9 @@
 				It is not derived from your name, device or Apple Account; and
 			</li>
 			<li>
-				runs scripts on pages to fill in battle IDs, continue auto battle after a reload, check the
-				game's footer, and read page titles and icons. The results stay on your device. You can turn
-				page scripts off in the App under Settings → Advanced.
+				runs scripts on pages to fill in battle IDs, restore the game's state after a reload, check
+				the game's footer, and read page titles and icons. The results stay on your device. You can
+				turn page scripts off in the App under Settings → Advanced.
 			</li>
 		</ul>
 		<p>
