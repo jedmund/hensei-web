@@ -10,6 +10,7 @@
 	import ModalBody from '$lib/components/ui/ModalBody.svelte'
 	import ModalFooter from '$lib/components/ui/ModalFooter.svelte'
 	import Notice from '$lib/components/ui/Notice.svelte'
+	import { selectOnFocus } from '$lib/utils/selectOnFocus'
 	import { m } from '$lib/paraglide/messages'
 
 	interface Props {
@@ -102,7 +103,7 @@
 				rows="14"
 				spellcheck="false"
 				aria-label={title}
-				onfocus={(e) => readonly && e.currentTarget.select()}></textarea>
+				onfocus={(e) => readonly && selectOnFocus(e.currentTarget)}></textarea>
 			{@render review?.()}
 		</div>
 	</ModalBody>
