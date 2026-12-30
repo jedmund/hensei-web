@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Label } from 'bits-ui'
 	import type { HTMLInputAttributes } from 'svelte/elements'
+	import { selectOnFocus } from '$lib/utils/selectOnFocus'
 	import Icon from '../Icon.svelte'
 
 	interface Props extends Omit<HTMLInputAttributes, 'size'> {
@@ -80,8 +81,7 @@
 
 	// Select all text on focus for easier editing
 	function onFocus(event: FocusEvent) {
-		const input = event.currentTarget as HTMLInputElement
-		input.select()
+		if (!selectOnFocus(event.currentTarget as HTMLInputElement)) return
 		handleFocus?.()
 	}
 
