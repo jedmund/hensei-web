@@ -6,7 +6,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime.js'
 
 	// Bump this whenever the policy changes in a way users should know about.
-	const EFFECTIVE_DATE = '2026-11-05'
+	const EFFECTIVE_DATE = '2026-12-29'
 	const CONTACT = 'privacy@granblue.team'
 </script>
 
@@ -38,11 +38,11 @@
 		<p>
 			This Privacy Policy describes how personal information is collected, used and shared when you
 			use the website at granblue.team and its subdomains (the "Site"), the granblue.team API, and
-			the granblue.team browser extension (the "Extension"), and the Siero bot on Discord ("Siero"),
-			together the "Service". The Service is operated by Justin Edmund, an individual resident in
-			the United States ("we", "us", "our"). For the purposes of the EU and UK General Data
-			Protection Regulation ("GDPR"), we are the controller of the personal data described in this
-			policy.
+			the granblue.team browser extension (the "Extension"), the Siero bot on Discord ("Siero"), and
+			the Skybound app for iPhone and iPad (the "App"), together the "Service". The Service is
+			operated by Justin Edmund, an individual resident in the United States ("we", "us", "our").
+			For the purposes of the EU and UK General Data Protection Regulation ("GDPR"), we are the
+			controller of the personal data described in this policy.
 		</p>
 		<p>
 			The Service is an independent fan project. It is not affiliated with, endorsed by or sponsored
@@ -261,6 +261,109 @@
 		</p>
 	</LegalSection>
 
+	<LegalSection id="skybound" title="The Skybound app">
+		{#snippet summary()}
+			<p>
+				Skybound is our browser app for playing Granblue Fantasy. It has no account, ads or
+				analytics, and your history, bookmarks, to-dos and settings stay on your device, where we
+				can't see them. Websites you open receive information from your browser, such as your IP
+				address. Mobage and related DeNA sites can also read a random ID that the app creates when
+				you install it. If you test the app through TestFlight, Apple shares crash reports and your
+				feedback with us.
+			</p>
+		{/snippet}
+		<p>
+			The App is not connected to granblue.team accounts and does not send us your browsing
+			activity. If you open granblue.team in the App, the rest of this policy applies as it would in
+			any browser. The App is not affiliated with, endorsed by or sponsored by Cygames, Inc., DeNA
+			Co., Ltd. or any of their affiliates.
+		</p>
+		<h3>What the App stores on your device</h3>
+		<ul>
+			<li>
+				<strong>Browsing data</strong>: history, bookmarks, home links, shortcuts, and open tabs
+				with their back and forward pages. History is kept until you delete it.
+			</li>
+			<li>
+				<strong>Website data</strong>: cookies, caches and other storage that websites save, as in
+				any browser.
+			</li>
+			<li>
+				<strong>To-dos and timers</strong>: your lists, links and progress. The App's widget reads a
+				copy of your to-dos on the same device.
+			</li>
+			<li>
+				<strong>Settings and site icons</strong>: your preferences, gestures and themes, and icons
+				downloaded from websites you visit or save.
+			</li>
+			<li>
+				<strong>Installation ID</strong>: a random identifier created when you first open the App.
+				Some websites receive it, as described below.
+			</li>
+		</ul>
+		<p>
+			The App does not sync this data. If you back up your device with iCloud or a computer, the
+			backup may include it, under Apple's terms.
+		</p>
+		<h3>What websites receive</h3>
+		<p>
+			When you open a page, your device connects directly to that website, which receives your IP
+			address, browser and device information, its own cookies, and whatever you enter or upload.
+			Its own privacy policy applies. To work with the game, the App also:
+		</p>
+		<ul>
+			<li>
+				sets the installation ID as a cookie for Mobage and related sites operated by DeNA. These
+				sites receive it when a page connects to them and can use it to recognize your installation.
+				It is not derived from your name, device or Apple Account; and
+			</li>
+			<li>
+				runs scripts on pages to fill in battle IDs, restore the game's state after a reload, check
+				the game's footer, and read page titles and icons. The results stay on your device. You can
+				turn page scripts off in the App under Settings → Advanced.
+			</li>
+		</ul>
+		<p>
+			Searches from the address bar go to the search engine chosen in the App's settings.
+			Suggestions shown as you type come from your own history and are not sent anywhere.
+		</p>
+		<h3>Permissions</h3>
+		<ul>
+			<li>
+				<strong>Camera and location</strong>: used when a website needs them and you allow it. The
+				photo or location goes to that website.
+			</li>
+			<li><strong>Photos</strong>: used only to save images to your library when you ask.</li>
+			<li>
+				<strong>Notifications</strong>: to-do reminders and timers, scheduled on your device.
+			</li>
+			<li>
+				<strong>Clipboard</strong>: on the game's raid ID screen, the App checks the clipboard for a
+				battle ID, pastes it into the game, and then clears the clipboard. Other contents are
+				ignored.
+			</li>
+		</ul>
+		<h3>What Apple shares with us</h3>
+		<p>
+			If you use a TestFlight version, Apple collects crash logs, usage information such as sessions
+			and crashes, and any feedback and screenshots you submit, and shares them with us. If you were
+			invited by email, we can also see your name and email address. If you use an App Store version
+			and share analytics with developers in iOS Settings, Apple gives us crash reports and
+			statistics that don't identify you. We use this information only to support and improve the
+			App. See
+			<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer"
+				>Apple's privacy policy</a
+			>.
+		</p>
+		<h3>Deleting your data</h3>
+		<p>
+			In the App, open Settings → Advanced → Clear Data to delete each kind of data, or everything
+			at once. The installation ID and downloaded site icons remain until you delete the App from
+			your device, which removes everything it has stored. Data that websites hold about you must be
+			deleted with those websites.
+		</p>
+	</LegalSection>
+
 	<LegalSection id="other-players" title="Information about other players">
 		{#snippet summary()}
 			<p>
@@ -429,6 +532,7 @@
 				<strong>Google, Discord, and Apple</strong>: only if you choose to sign in with them, to
 				verify your identity.
 			</li>
+			<li><strong>Apple</strong>: distributes the App and its beta versions through TestFlight.</li>
 		</ul>
 		<p>
 			We may also disclose information if required by law or valid legal process, to protect the
