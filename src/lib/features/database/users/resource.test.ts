@@ -75,6 +75,7 @@ describe('usersResource', () => {
 			'collection',
 			'linked',
 			'role',
+			'extension',
 			'history'
 		])
 	})
