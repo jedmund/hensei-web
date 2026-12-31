@@ -55,6 +55,7 @@ export type ComponentName =
 	| 'stickerImages'
 	| 'keySlotMinUncaps'
 	| 'userRole'
+	| 'userExtensionVersions'
 	| 'userHistory'
 
 /**

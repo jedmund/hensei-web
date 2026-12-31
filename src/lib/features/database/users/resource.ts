@@ -193,6 +193,14 @@ export const usersResource = defineResource<AdminUserRow, UserRecord>({
 			detail: { hideWhenEmpty: true, value: (u) => dateTime(u.deletionScheduledAt) }
 		},
 		{
+			// Drawn by the extension section
+			key: 'extension_versions',
+			kind: 'custom',
+			label: m.db_users_section_extension,
+			write: false,
+			form: false
+		},
+		{
 			// The access log, drawn by the history section
 			key: 'history',
 			kind: 'custom',
@@ -281,6 +289,13 @@ export const usersResource = defineResource<AdminUserRow, UserRecord>({
 				title: m.db_users_section_role,
 				fields: ['role'],
 				component: 'userRole',
+				container: false
+			},
+			{
+				id: 'extension',
+				title: m.db_users_section_extension,
+				fields: ['extension_versions'],
+				component: 'userExtensionVersions',
 				container: false
 			},
 			{

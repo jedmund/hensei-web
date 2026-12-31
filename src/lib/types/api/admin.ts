@@ -469,6 +469,16 @@ export interface AdminUserAccessChange {
 	createdAt: string
 }
 
+/** An extension version a user connected from in the last 30 days */
+export interface AdminUserExtensionVersion {
+	id: string
+	version: string
+	/** `unknown` from a copy too old to say */
+	installType: 'store' | 'manual' | 'unknown'
+	firstSeenAt: string
+	lastSeenAt: string
+}
+
 /** `GET /admin/users/:id` (and the role update's response) */
 export interface AdminUserDetail extends AdminUserRow {
 	email: string
@@ -487,5 +497,7 @@ export interface AdminUserDetail extends AdminUserRow {
 		artifacts: number
 		jobAccessories: number
 	}
+	/** Most recently seen first */
+	extensionVersions?: AdminUserExtensionVersion[]
 	history: AdminUserAccessChange[]
 }
