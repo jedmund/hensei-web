@@ -53,9 +53,11 @@
 
 	.version {
 		display: flex;
+		// The dates drop below when they do not fit beside the version
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: center;
-		gap: spacing.$unit-2x;
+		gap: spacing.$unit-half spacing.$unit-2x;
 		padding: spacing.$unit spacing.$unit-2x;
 		background: var(--table-header-bg);
 		border: 1px solid var(--table-border);
@@ -63,7 +65,6 @@
 	}
 
 	.when {
-		text-align: right;
 		color: var(--text-secondary);
 		font-size: typography.$font-small;
 	}
