@@ -128,6 +128,13 @@ describe('spark edits', () => {
 		expect(insertItem(start, S, { column: 'characters', index: 0 })).toBe(start)
 	})
 
+	it('appends a copy of an item to its column, without its sparked mark', () => {
+		const start = spark({ characters: [A, B], sparked: [{ column: 'characters', index: 0 }] })
+		const copied = insertItem(start, A, { column: 'characters', index: 2 })
+		expect(copied.characters).toEqual([A, B, A])
+		expect(copied.sparked).toEqual([{ column: 'characters', index: 0 }])
+	})
+
 	it('keeps the sparked mark on its item as others are removed', () => {
 		const start = spark({ characters: [A, B, C], sparked: [{ column: 'characters', index: 2 }] })
 		expect(removeItem(start, 'characters', 0).sparked).toEqual([{ column: 'characters', index: 1 }])
