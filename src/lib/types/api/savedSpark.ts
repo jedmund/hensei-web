@@ -28,6 +28,13 @@ export interface SavedSpark {
 	endsAt?: string | null
 	gamePoints?: number | null
 	missingDraws?: number
+	/**
+	 * When the player last drew, for a spark the extension builds, and that day
+	 * as YYYY-MM-DD in the game's time. A spark entered by hand has no time, and
+	 * its day is its sparkDate.
+	 */
+	lastDrawnAt?: string | null
+	lastDrawnOn?: string
 	/** Bumped on every change; sent back on save so a stale page can't overwrite draws */
 	lockVersion?: number
 	createdAt: string
