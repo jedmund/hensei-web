@@ -585,6 +585,12 @@
 {#snippet tile({ column, index, item, sparked, art }: SparkBoardTile)}
 	{@const key = `${column}:${index}`}
 	{@const toggle = () => (spark = toggleSparked(spark, column, index))}
+	{@const duplicate = () => {
+		// The copy goes to the end of the same column, unsparked
+		const next = insertItem(spark, item.granblue_id, { column, index: spark[column].length })
+		if (next === spark) toast.error(m.spark_column_full())
+		else spark = next
+	}}
 	{@const remove = () => (spark = removeItem(spark, column, index))}
 	{@const other = OTHER_COLUMN[column]}
 	{@const moveTo = other ? SPARK_COLUMN_HEADINGS[other]() : undefined}
@@ -616,6 +622,7 @@
 						{sparked}
 						canMark={canMarkSparked(spark)}
 						onToggleSparked={toggle}
+						onDuplicate={duplicate}
 						onRemove={remove}
 						{moveTo}
 						onMove={move}
@@ -629,6 +636,7 @@
 				{sparked}
 				canMark={canMarkSparked(spark)}
 				onToggleSparked={toggle}
+				onDuplicate={duplicate}
 				onRemove={remove}
 				{moveTo}
 				onMove={move}

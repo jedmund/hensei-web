@@ -3522,6 +3522,7 @@
 	"spark_item_actions": "Actions for {name}",
 	"spark_mark_sparked": "Mark as sparked",
 	"spark_unmark_sparked": "Unmark as sparked",
+	"spark_duplicate": "Duplicate",
 	"spark_remove": "Remove",
 	"spark_move_to": "Move to {column}",
 	"spark_clear": "Clear",
