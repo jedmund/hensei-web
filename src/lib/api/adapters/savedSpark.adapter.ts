@@ -1,7 +1,7 @@
 /**
  * Saved Spark Adapter
  *
- * The signed-in user's saved sparks: list (newest spark date first), get,
+ * The signed-in user's saved sparks: list (last drawn on first), get,
  * create, update and delete, plus conversion between a saved spark and the
  * spark maker's `Spark`.
  *
@@ -77,7 +77,7 @@ export function fromSavedSpark(saved: SavedSpark): { spark: Spark; sparkDate: st
 }
 
 export class SavedSparkAdapter extends BaseAdapter {
-	/** The current user's sparks, newest spark date first */
+	/** The current user's sparks, last drawn on first */
 	async list(
 		params: { page?: number; perPage?: number } = {},
 		options?: RequestOptions

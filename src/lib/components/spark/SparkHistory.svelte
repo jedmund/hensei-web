@@ -1,4 +1,4 @@
-<!-- SparkHistory - The signed-in player's saved sparks, newest first; each row opens the spark in a dialog -->
+<!-- SparkHistory - The signed-in player's saved sparks, last drawn on first; each row opens the spark in a dialog -->
 
 <script lang="ts">
 	import Icon from '$lib/components/Icon.svelte'
@@ -10,6 +10,7 @@
 		savedSparkName,
 		sparkRate
 	} from '$lib/features/spark/labels'
+	import { lastDrawnOn } from '$lib/features/spark/history'
 	import { SPARK_COLUMNS } from '$lib/features/spark/spark'
 	import { m } from '$lib/paraglide/messages'
 	import { getLocale } from '$lib/paraglide/runtime'
@@ -64,7 +65,7 @@
 					<span class="summary">
 						<span class="entry-title">
 							<span class="name"
-								>{savedSparkName(saved.sparkDate, saved.pool, saved.season, getLocale())}</span
+								>{savedSparkName(lastDrawnOn(saved), saved.pool, saved.season, getLocale())}</span
 							>
 							{#if reachedSpark(data)}
 								<img class="sparked" src={ceruleanSpark} alt={m.spark_sparked()} />
