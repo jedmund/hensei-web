@@ -3102,6 +3102,8 @@
 	"nav_new_awakening": "Awakening",
 	"db_field_name_en": "Name (EN)",
 	"db_field_name_ja": "Name (JA)",
+	"db_field_provisional": "Provisional",
+	"db_hint_provisional": "Added automatically from the game. Turn this off once you've checked it.",
 	"db_field_slug": "Slug",
 	"db_field_slug_placeholder": "url-friendly-slug",
 	"db_field_slug_invalid": "Use lowercase letters and numbers, joined by single hyphens",

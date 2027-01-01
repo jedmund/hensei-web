@@ -26,6 +26,8 @@ import type { SummonAura } from '$lib/types/api/entities'
 export interface Summon {
 	id: string
 	granblueId: string
+	/** Added from the game by the gacha import, not yet checked by an editor */
+	provisional?: boolean
 	name: {
 		en?: string
 		ja?: string
@@ -99,6 +101,7 @@ export interface Summon {
  */
 export interface CreateSummonPayload {
 	granblue_id: string
+	provisional?: boolean
 	name_en: string
 	name_jp?: string
 	summon_id?: string

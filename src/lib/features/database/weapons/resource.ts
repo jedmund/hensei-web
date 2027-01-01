@@ -20,6 +20,7 @@ import WeaponUncapCell from '$lib/components/database/cells/WeaponUncapCell.svel
 import WeaponImagesTab from '$lib/features/database/weapons/tabs/WeaponImagesTab.svelte'
 import WeaponRawDataTab from '$lib/features/database/weapons/tabs/WeaponRawDataTab.svelte'
 import WeaponSkillsTab from '$lib/features/database/weapons/tabs/WeaponSkillsTab.svelte'
+import { provisionalField, provisionalToggle } from '$lib/features/database/provisional'
 import { weaponsSection } from '$lib/features/database/weapons/section'
 import { defineResource, type EnumOption, type Values } from '$lib/features/database/schema/types'
 import {
@@ -112,6 +113,7 @@ export const weaponsResource = defineResource<AdminWeaponRow, Weapon>({
 				.string()
 				.regex(GRANBLUE_ID, { error: () => m.db_weapons_field_granblue_id_invalid() })
 		},
+		provisionalField,
 		// Element variant IDs (element-changeable weapons)
 		{
 			key: 'element_variant_ids',
@@ -568,6 +570,7 @@ export const weaponsResource = defineResource<AdminWeaponRow, Weapon>({
 				id: 'quality',
 				label: m.db_weapons_filter_quality,
 				toggles: [
+					provisionalToggle,
 					{ key: 'missing_name_jp', label: m.db_weapons_filter_missing_name_jp },
 					{ key: 'no_skills', label: m.db_weapons_filter_no_skills },
 					// Max level or skill level not the standard cap for the uncaps
@@ -595,7 +598,7 @@ export const weaponsResource = defineResource<AdminWeaponRow, Weapon>({
 			{
 				id: 'metadata',
 				title: m.db_weapons_section_metadata,
-				fields: ['name', 'rarity', 'granblue_id']
+				fields: ['name', 'rarity', 'granblue_id', 'provisional']
 			},
 			{
 				id: 'element_variant_ids',
