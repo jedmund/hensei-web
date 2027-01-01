@@ -222,6 +222,17 @@ export function insertItem(spark: Spark, granblueId: string, to: SparkMark): Spa
 	return { ...spark, [to.column]: list, sparked: sortMarks(sparked) }
 }
 
+/**
+ * Add another copy of an item, unsparked, at the end of its column. A
+ * character is only new once, so copies of a new character are gold moons.
+ */
+export function duplicateItem(spark: Spark, column: SparkColumn, index: number): Spark {
+	const id = spark[column][index]
+	if (!id) return spark
+	const to = column === 'characters' ? 'moons' : column
+	return insertItem(spark, id, { column: to, index: spark[to].length })
+}
+
 export function removeItem(spark: Spark, column: SparkColumn, index: number): Spark {
 	const list = spark[column].filter((_, i) => i !== index)
 	const sparked = spark.sparked

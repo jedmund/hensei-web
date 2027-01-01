@@ -12,30 +12,46 @@
 		onToggleSparked: () => void
 		onDuplicate: () => void
 		onRemove: () => void
-		/** The other column it can go to (new characters or gold moons), if any */
-		moveTo?: string | undefined
+		/** Names the move to the other column (new characters or gold moons), if there is one */
+		moveLabel?: string | undefined
+		canMove?: boolean
 		onMove?: () => void
 	}
 
-	let { variant, sparked, canMark, onToggleSparked, onDuplicate, onRemove, moveTo, onMove }: Props =
-		$props()
+	let {
+		variant,
+		sparked,
+		canMark,
+		onToggleSparked,
+		onDuplicate,
+		onRemove,
+		moveLabel,
+		canMove = true,
+		onMove
+	}: Props = $props()
 
 	const Item = $derived(variant === 'context' ? ContextMenu.Item : DropdownMenu.Item)
+	const Separator = $derived(variant === 'context' ? ContextMenu.Separator : DropdownMenu.Separator)
 	const itemClass = $derived(variant === 'context' ? 'context-menu-item' : 'dropdown-menu-item')
+	const separatorClass = $derived(
+		variant === 'context' ? 'context-menu-separator' : 'dropdown-menu-separator'
+	)
 </script>
 
+{#if moveLabel && onMove}
+	<!-- Moves without dragging, which touch screens don't have -->
+	<Item class={itemClass} disabled={!canMove} onSelect={onMove}>
+		{moveLabel}
+	</Item>
+{/if}
 <Item class={itemClass} disabled={!sparked && !canMark} onSelect={onToggleSparked}>
 	{sparked ? m.spark_unmark_sparked() : m.spark_mark_sparked()}
 </Item>
+<Separator class={separatorClass} />
 <Item class={itemClass} onSelect={onDuplicate}>
 	{m.spark_duplicate()}
 </Item>
-{#if moveTo && onMove}
-	<!-- Moves without dragging, which touch screens don't have -->
-	<Item class={itemClass} onSelect={onMove}>
-		{m.spark_move_to({ column: moveTo })}
-	</Item>
-{/if}
-<Item class={itemClass} onSelect={onRemove}>
+<Separator class={separatorClass} />
+<Item class="{itemClass} danger" onSelect={onRemove}>
 	{m.spark_remove()}
 </Item>

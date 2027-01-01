@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+	duplicateItem,
 	addItem,
 	insertItem,
 	emptySpark,
@@ -128,11 +129,24 @@ describe('spark edits', () => {
 		expect(insertItem(start, S, { column: 'characters', index: 0 })).toBe(start)
 	})
 
-	it('appends a copy of an item to its column, without its sparked mark', () => {
-		const start = spark({ characters: [A, B], sparked: [{ column: 'characters', index: 0 }] })
-		const copied = insertItem(start, A, { column: 'characters', index: 2 })
-		expect(copied.characters).toEqual([A, B, A])
-		expect(copied.sparked).toEqual([{ column: 'characters', index: 0 }])
+	it('duplicates an item to the end of its column, without its sparked mark', () => {
+		const start = spark({ moons: [A, B], sparked: [{ column: 'moons', index: 0 }] })
+		const copied = duplicateItem(start, 'moons', 0)
+		expect(copied.moons).toEqual([A, B, A])
+		expect(copied.sparked).toEqual([{ column: 'moons', index: 0 }])
+		expect(duplicateItem(spark({ summons: [S] }), 'summons', 0).summons).toEqual([S, S])
+	})
+
+	it('duplicates a new character as a gold moon', () => {
+		const start = spark({
+			characters: [A],
+			moons: [B],
+			sparked: [{ column: 'characters', index: 0 }]
+		})
+		const copied = duplicateItem(start, 'characters', 0)
+		expect(copied.characters).toEqual([A])
+		expect(copied.moons).toEqual([B, A])
+		expect(copied.sparked).toEqual(start.sparked)
 	})
 
 	it('keeps the sparked mark on its item as others are removed', () => {

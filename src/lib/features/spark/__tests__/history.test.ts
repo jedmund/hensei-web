@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { byLastDrawn } from '../history'
+import { byLastDrawn, sparkToResume } from '../history'
+import { emptySpark } from '../spark'
+import type { SavedSpark } from '$lib/types/api/savedSpark'
 
 const spark = (id: string, sparkDate: string, lastDrawnAt: string | null = null, on?: string) => ({
 	id,
@@ -35,5 +37,50 @@ describe('byLastDrawn', () => {
 		const old = { id: 'old', sparkDate: '2026-12-01', createdAt: '2026-12-01T00:00:00.000Z' }
 		const recent = { id: 'new', sparkDate: '2026-12-02', createdAt: '2026-12-02T00:00:00.000Z' }
 		expect([old, recent].sort(byLastDrawn)[0]).toBe(recent)
+	})
+})
+
+describe('sparkToResume', () => {
+	const row = (id: string, inProgress: boolean): SavedSpark => ({
+		id,
+		sparkDate: '2026-12-30',
+		characters: ['1040000100'],
+		moons: [],
+		summons: [],
+		sparkedMarks: [],
+		draws: 40,
+		pool: 'flash',
+		season: null,
+		collabEventId: null,
+		inProgress,
+		createdAt: '2026-12-30T12:00:00.000Z',
+		updatedAt: '2026-12-30T12:00:00.000Z'
+	})
+	const blank = { ...emptySpark(), date: '2026-12-31' }
+
+	it('takes the in-progress spark last drawn on', () => {
+		const rows = [row('ended', false), row('latest', true), row('classic', true)]
+		expect(sparkToResume(rows, blank)?.id).toBe('latest')
+	})
+
+	it('takes nothing when every banner has ended', () => {
+		expect(sparkToResume([row('ended', false)], blank)).toBeUndefined()
+	})
+
+	it("keeps a link's own spark", () => {
+		const link = { ...blank, summons: ['2040000100'] }
+		expect(sparkToResume([row('latest', true)], link)).toBeUndefined()
+		expect(sparkToResume([row('latest', true)], { ...blank, draws: 90 })).toBeUndefined()
+	})
+
+	it('picks the saved spark up again after a reload', () => {
+		const reloaded = {
+			...blank,
+			characters: ['1040000100'],
+			draws: 40,
+			date: '2026-12-30',
+			pool: 'flash'
+		}
+		expect(sparkToResume([row('latest', true)], reloaded)?.id).toBe('latest')
 	})
 })
