@@ -150,9 +150,9 @@
 
 		{#if data.emailRequired}
 			<section class="input-group">
-				<span class="note"
-					>{m.auth_social_username_emailNote({ provider: data.providerLabel })}</span
-				>
+				<span class="note">
+					{m.auth_social_username_emailNote({ provider: data.providerLabel })}
+				</span>
 				<Input
 					type="email"
 					name="email"

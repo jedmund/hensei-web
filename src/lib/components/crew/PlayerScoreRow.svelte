@@ -37,9 +37,9 @@
 	<button type="button" class="player-button" onclick={handleRowClick}>
 		<div class="player-info">
 			<span class="player-rank">{rank}</span>
-			<span class="player-name"
-				>{player.name}{#if isTopFive}<span class="star">★</span>{/if}</span
-			>
+			<span class="player-name">
+				{player.name}{#if isTopFive}<span class="star">★</span>{/if}
+			</span>
 			{#if player.isRetired}
 				<span class="player-badge retired">{m.crew_score_retired()}</span>
 			{/if}

@@ -4,11 +4,11 @@
 </script>
 
 <p class="legal-consent">
-	{m.auth_legal_consent_before()}<br /><a href={localizeHref('/about/terms')} target="_blank"
-		>{m.legal_terms_title()}</a
-	>{m.auth_legal_consent_and()}<a href={localizeHref('/about/privacy')} target="_blank"
-		>{m.legal_privacy_title()}</a
-	>{m.auth_legal_consent_after()}
+	{m.auth_legal_consent_before()}<br /><a href={localizeHref('/about/terms')} target="_blank">
+		{m.legal_terms_title()}
+	</a>{m.auth_legal_consent_and()}<a href={localizeHref('/about/privacy')} target="_blank">
+		{m.legal_privacy_title()}
+	</a>{m.auth_legal_consent_after()}
 </p>
 
 <style lang="scss">

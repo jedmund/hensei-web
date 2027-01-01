@@ -90,11 +90,11 @@
 			<div class="phantom-details">
 				<span class="name">{phantom.name}</span>
 				{#if phantom.joinedAt}
-					<span class="joined-date"
-						>{phantom.retired ? 'Retired' : 'Active'}&nbsp;&middot;&nbsp;{m.crew_joined_date({
+					<span class="joined-date">
+						{phantom.retired ? 'Retired' : 'Active'}&nbsp;&middot;&nbsp;{m.crew_joined_date({
 							date: formatDate(phantom.joinedAt)
-						})}</span
-					>
+						})}
+					</span>
 				{/if}
 			</div>
 		</div>
@@ -104,13 +104,13 @@
 		{#if claimStatus === 'unclaimed'}
 			<span class="status-badge unclaimed">{m.crew_phantom_unclaimed()}</span>
 		{:else if claimStatus === 'pending'}
-			<span class="status-badge pending"
-				>{m.crew_phantom_pending({ username: phantom.claimedBy?.username ?? '' })}</span
-			>
+			<span class="status-badge pending">
+				{m.crew_phantom_pending({ username: phantom.claimedBy?.username ?? '' })}
+			</span>
 		{:else if claimStatus === 'claimed'}
-			<span class="status-badge claimed"
-				>{m.crew_phantom_claimed({ username: phantom.claimedBy?.username ?? '' })}</span
-			>
+			<span class="status-badge claimed">
+				{m.crew_phantom_claimed({ username: phantom.claimedBy?.username ?? '' })}
+			</span>
 		{/if}
 
 		{#if crewStore.isOfficer}

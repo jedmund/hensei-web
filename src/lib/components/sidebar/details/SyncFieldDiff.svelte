@@ -140,11 +140,11 @@
 						{type}
 						maxStage={uncapCaps.maxTranscendenceStage}
 					/>
-					<span class="trans-level"
-						>{m.details_transcendence_level({
+					<span class="trans-level">
+						{m.details_transcendence_level({
 							level: String(collectionItem.transcendenceStep ?? 0)
-						})}</span
-					>
+						})}
+					</span>
 				</span>
 				<Icon name="arrow-right" size={14} class="diff-arrow" />
 				<span class="trans-row">
@@ -153,11 +153,11 @@
 						{type}
 						maxStage={uncapCaps.maxTranscendenceStage}
 					/>
-					<span class="trans-level"
-						>{m.details_transcendence_level({
+					<span class="trans-level">
+						{m.details_transcendence_level({
 							level: String(gridItem.transcendenceStep ?? 0)
-						})}</span
-					>
+						})}
+					</span>
 				</span>
 			{:else if fieldKey === 'perpetuity'}
 				<span class="text-value">

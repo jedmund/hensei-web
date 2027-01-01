@@ -11,11 +11,11 @@
 </script>
 
 <div class="section-header" class:rule-top={rule === 'top'}>
-	<span class="section-title"
-		>{title}{count !== undefined ? ' ' : ''}{#if count !== undefined}<span class="count"
-				>{count}</span
-			>{/if}</span
-	>
+	<span class="section-title">
+		{title}{count !== undefined ? ' ' : ''}{#if count !== undefined}<span class="count">
+				{count}
+			</span>{/if}
+	</span>
 </div>
 
 <style lang="scss">

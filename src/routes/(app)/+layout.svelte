@@ -20,10 +20,13 @@
 	import { page } from '$app/state'
 	import { isDatabasePath, localizeNavHrefs } from '$lib/components/navigation/navLinks'
 
-	const { data, children } = $props<{
+	const {
+		data,
+		children
+	}: {
 		data: LayoutData & { [key: string]: unknown }
 		children: Snippet
-	}>()
+	} = $props()
 
 	// Populate crew store for authenticated users (needed globally for collection features)
 	const crewQuery = createQuery(() => ({

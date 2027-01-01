@@ -52,9 +52,9 @@
 					{type}
 					maxStage={uncapCaps.maxTranscendenceStage}
 				/>
-				<span class="transcendence-level"
-					>{m.details_transcendence_level({ level: String(gridTranscendence ?? 0) })}</span
-				>
+				<span class="transcendence-level">
+					{m.details_transcendence_level({ level: String(gridTranscendence ?? 0) })}
+				</span>
 			</span>
 		</DetailRow>
 	{/if}

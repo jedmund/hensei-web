@@ -380,8 +380,9 @@
 							variant="ghost"
 							size="small"
 							onclick={() => changeSelection(component, ruleType, example.params)}
-							>Use example</Button
 						>
+							Use example
+						</Button>
 					</div>
 				{/each}
 			{/if}
@@ -399,9 +400,9 @@
 						</div>
 						<p class="hint">{parameter.description}</p>
 						{#if parameter.example !== undefined}
-							<code class="parameter-example"
-								>"{parameter.key}": {JSON.stringify(parameter.example)}</code
-							>
+							<code class="parameter-example">
+								"{parameter.key}": {JSON.stringify(parameter.example)}
+							</code>
 						{/if}
 					</div>
 				{/each}

@@ -86,9 +86,9 @@
 			<div class="filter-header">
 				<span class="filter-label">{m.search_filter_rarity()}</span>
 				{#if rarityFilters.length > 0}
-					<button type="button" class="clear-link" onclick={() => onRarityChange([])}
-						>{m.search_filter_clear()}</button
-					>
+					<button type="button" class="clear-link" onclick={() => onRarityChange([])}>
+						{m.search_filter_clear()}
+					</button>
 				{/if}
 			</div>
 			<RarityPicker
@@ -104,9 +104,9 @@
 			<div class="filter-header">
 				<span class="filter-label">{m.search_filter_element()}</span>
 				{#if elementFilters.length > 0}
-					<button type="button" class="clear-link" onclick={() => onElementChange([])}
-						>{m.search_filter_clear()}</button
-					>
+					<button type="button" class="clear-link" onclick={() => onElementChange([])}>
+						{m.search_filter_clear()}
+					</button>
 				{/if}
 			</div>
 			<ElementPicker
@@ -125,9 +125,9 @@
 			<div class="filter-header">
 				<span class="filter-label">{m.search_filter_proficiency()}</span>
 				{#if !isLockedProficiency && proficiencyFilters.length > 0}
-					<button type="button" class="clear-link" onclick={() => onProficiencyChange([])}
-						>{m.search_filter_clear()}</button
-					>
+					<button type="button" class="clear-link" onclick={() => onProficiencyChange([])}>
+						{m.search_filter_clear()}
+					</button>
 				{/if}
 			</div>
 			{#if isLockedProficiency}
@@ -156,9 +156,9 @@
 		<div class="filter-header">
 			<span class="filter-label">{m.search_filter_series()}</span>
 			{#if seriesFilter}
-				<button type="button" class="clear-link" onclick={() => onSeriesChange(undefined)}
-					>{m.search_filter_clear()}</button
-				>
+				<button type="button" class="clear-link" onclick={() => onSeriesChange(undefined)}>
+					{m.search_filter_clear()}
+				</button>
 			{/if}
 		</div>
 		<Select

@@ -131,9 +131,9 @@
 					{#if crewStore.crew?.granblueCrewId}
 						<CrewGameLink granblueCrewId={crewStore.crew.granblueCrewId} />
 					{/if}
-					<Button variant="secondary" size="small" onclick={openSettings}
-						>{m.crew_settings_title()}</Button
-					>
+					<Button variant="secondary" size="small" onclick={openSettings}>
+						{m.crew_settings_title()}
+					</Button>
 				{/snippet}
 			</CrewHeader>
 

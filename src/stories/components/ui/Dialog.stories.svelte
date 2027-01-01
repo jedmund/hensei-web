@@ -127,8 +127,10 @@
 					<div>
 						<label
 							style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px;"
-							for="name">Name</label
+							for="name"
 						>
+							Name
+						</label>
 						<input
 							id="name"
 							type="text"
@@ -139,8 +141,10 @@
 					<div>
 						<label
 							style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px;"
-							for="email">Email</label
+							for="email"
 						>
+							Email
+						</label>
 						<input
 							id="email"
 							type="email"

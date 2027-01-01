@@ -38,10 +38,10 @@
 	<div class="bounds">
 		{#each bounds as key, index (key)}
 			<label>
-				<span
-					>{index === 0 ? 'Minimum' : 'Maximum'}
-					{type === 'weapon_transcendence_at_least' ? 'step' : 'level'}</span
-				>
+				<span>
+					{index === 0 ? 'Minimum' : 'Maximum'}
+					{type === 'weapon_transcendence_at_least' ? 'step' : 'level'}
+				</span>
 				<input
 					type="number"
 					min={index === 0 ? 1 : 0}

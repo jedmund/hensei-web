@@ -173,9 +173,9 @@
 						</Tooltip>
 					{/if}
 					{#if showRaid}
-						<span class={`raid ${!party.raid ? 'empty' : ''}`}
-							>{party.raid ? displayName(party.raid) : m.grid_no_raid()}</span
-						>
+						<span class={`raid ${!party.raid ? 'empty' : ''}`}>
+							{party.raid ? displayName(party.raid) : m.grid_no_raid()}
+						</span>
 					{:else if updatedAt}
 						<span class="raid">{formatRelativeTime(updatedAt)}</span>
 					{/if}

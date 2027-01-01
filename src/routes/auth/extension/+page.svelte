@@ -86,9 +86,9 @@
 	{#snippet footer()}
 		<p>
 			{m.auth_extension_notYou()}
-			<a href={`${page.url.pathname}${page.url.search}`} onclick={handleSwitchAccount}
-				>{m.auth_extension_switchAccount()}</a
-			>
+			<a href={`${page.url.pathname}${page.url.search}`} onclick={handleSwitchAccount}>
+				{m.auth_extension_switchAccount()}
+			</a>
 		</p>
 	{/snippet}
 </AuthCard>

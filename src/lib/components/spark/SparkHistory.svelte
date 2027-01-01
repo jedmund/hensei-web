@@ -64,9 +64,9 @@
 				<button type="button" class="entry" onclick={() => onOpen(saved)}>
 					<span class="summary">
 						<span class="entry-title">
-							<span class="name"
-								>{savedSparkName(lastDrawnOn(saved), saved.pool, saved.season, getLocale())}</span
-							>
+							<span class="name">
+								{savedSparkName(lastDrawnOn(saved), saved.pool, saved.season, getLocale())}
+							</span>
 							{#if reachedSpark(data)}
 								<img class="sparked" src={ceruleanSpark} alt={m.spark_sparked()} />
 							{/if}

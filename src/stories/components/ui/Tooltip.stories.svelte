@@ -64,8 +64,9 @@
 		<Tooltip content="Icon tooltip">
 			<span
 				style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #f0f0f0; border-radius: 50%; cursor: pointer;"
-				>?</span
 			>
+				?
+			</span>
 		</Tooltip>
 	</div>
 </Story>
