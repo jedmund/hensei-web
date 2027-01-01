@@ -152,6 +152,8 @@ export async function prefetchInfiniteQuery<TData>(
 		queryKey: options.queryKey,
 		queryFn: options.queryFn,
 		initialPageParam: options.initialPageParam,
+		// Required by the types, but only the first page is prefetched
+		getNextPageParam: () => undefined,
 		staleTime: options.staleTime,
 		gcTime: options.gcTime
 	})

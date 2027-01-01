@@ -84,6 +84,7 @@ describe('prefetchInfiniteQuery', () => {
 			queryKey: ['infinite', 'key'],
 			queryFn,
 			initialPageParam: 1,
+			getNextPageParam: expect.any(Function),
 			staleTime: 5000,
 			gcTime: undefined
 		})
