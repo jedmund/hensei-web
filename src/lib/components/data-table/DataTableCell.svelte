@@ -79,9 +79,9 @@
 	<span class="name">
 		<span class="primary">{primaryName(name) || '—'}</span>
 		{#if secondaryName(name)}
-			<span class="secondary" lang={secondaryName(name) === name?.ja ? 'ja' : 'en'}
-				>{secondaryName(name)}</span
-			>
+			<span class="secondary" lang={secondaryName(name) === name?.ja ? 'ja' : 'en'}>
+				{secondaryName(name)}
+			</span>
 		{/if}
 	</span>
 {:else if column.type === 'element'}

@@ -67,10 +67,10 @@
 		/>
 
 		<div class="form-field">
-			<label for={descriptionId}
-				>{m.crew_description_label()}
-				<span class="optional">{m.crew_gamertag_optional()}</span></label
-			>
+			<label for={descriptionId}>
+				{m.crew_description_label()}
+				<span class="optional">{m.crew_gamertag_optional()}</span>
+			</label>
 			<textarea
 				id={descriptionId}
 				bind:value={description}

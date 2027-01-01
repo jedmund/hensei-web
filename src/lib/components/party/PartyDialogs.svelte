@@ -53,8 +53,10 @@
 		target="_blank"
 		rel="noopener noreferrer"
 		onclick={actions.openWikiExportGuide}
-		onauxclick={actions.openWikiExportGuide}>{m.party_export_wiki_responsibility_link()}</a
-	>{m.party_export_wiki_responsibility_after()}
+		onauxclick={actions.openWikiExportGuide}
+	>
+		{m.party_export_wiki_responsibility_link()}
+	</a>{m.party_export_wiki_responsibility_after()}
 	{#if actions.wikiExportGuideMissed}
 		<span class="notice-error" role="alert">{m.party_export_wiki_guide_required()}</span>
 	{/if}

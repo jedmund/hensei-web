@@ -315,9 +315,9 @@
 	{#if showCollectionPrompt}
 		<div class="empty-collection">
 			<p>{m.explore_collection_prompt()}</p>
-			<Button href={localizeHref(`/${data.account?.username}/collection`)} size="small"
-				>{m.explore_go_to_collection()}</Button
-			>
+			<Button href={localizeHref(`/${data.account?.username}/collection`)} size="small">
+				{m.explore_go_to_collection()}
+			</Button>
 		</div>
 	{:else if partiesQuery.isLoading}
 		<div class="loading">

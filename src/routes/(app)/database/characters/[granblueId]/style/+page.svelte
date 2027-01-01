@@ -64,15 +64,15 @@
 <div class="page">
 	<DatabasePageHeader title="Character">
 		{#snippet leftAction()}
-			<Button variant="ghost" size="small" leftIcon="chevron-left" href={getListUrl('characters')}
-				>Back</Button
-			>
+			<Button variant="ghost" size="small" leftIcon="chevron-left" href={getListUrl('characters')}>
+				Back
+			</Button>
 		{/snippet}
 		{#snippet rightAction()}
 			{#if canEdit && editUrl}
-				<Button variant="element-ghost" element={elementName} size="small" href={editUrl}
-					>Edit</Button
-				>
+				<Button variant="element-ghost" element={elementName} size="small" href={editUrl}>
+					Edit
+				</Button>
 			{/if}
 		{/snippet}
 	</DatabasePageHeader>

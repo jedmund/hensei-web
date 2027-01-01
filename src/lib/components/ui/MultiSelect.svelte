@@ -210,8 +210,10 @@
 						<span
 							class="label"
 							class:has-color={!!option.color && !option.image && !option.imageBackground}
-							class:selected>{option.label}</span
+							class:selected
 						>
+							{option.label}
+						</span>
 						{#if option.count !== undefined}
 							<span class="count">{option.count.toLocaleString()}</span>
 						{/if}

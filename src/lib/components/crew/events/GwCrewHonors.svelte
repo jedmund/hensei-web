@@ -46,9 +46,9 @@
 			</div>
 			<div class="col-our-score">
 				{#if score}
-					<span class="score-value" class:winner={score.victory === true}
-						>{formatScore(score.crewScore)}</span
-					>
+					<span class="score-value" class:winner={score.victory === true}>
+						{formatScore(score.crewScore)}
+					</span>
 				{:else}
 					<span class="score-empty">—</span>
 				{/if}
@@ -56,9 +56,9 @@
 			<div class="col-their-score">
 				{#if score}
 					{#if score.opponentScore !== null}
-						<span class="score-value" class:winner={score.victory === false}
-							>{formatScore(score.opponentScore)}</span
-						>
+						<span class="score-value" class:winner={score.victory === false}>
+							{formatScore(score.opponentScore)}
+						</span>
 					{/if}
 					{#if score.opponentName}
 						<span class="opponent-name">({score.opponentName})</span>

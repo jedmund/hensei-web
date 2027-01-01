@@ -210,8 +210,9 @@
 										onCheckedChange={(checked) => session?.toggle(item.characterId, checked)}
 										size="small"
 									/>
-									<span class="sr-only">{m.character_refresh_batch_select({ name: fullName })}</span
-									>
+									<span class="sr-only">
+										{m.character_refresh_batch_select({ name: fullName })}
+									</span>
 								</label>
 								<div class="item-text">
 									<div class="item-heading">

@@ -229,9 +229,9 @@
 			{#if selectionMode.isActive}
 				<!-- Selection mode UI -->
 				<div class="selection-controls-left">
-					<span class="selection-count"
-						>{m.collection_selected_count({ count: selectionMode.selectedCount })}</span
-					>
+					<span class="selection-count">
+						{m.collection_selected_count({ count: selectionMode.selectedCount })}
+					</span>
 					<div class="selection-buttons">
 						<Button
 							variant="element-ghost"

@@ -27,14 +27,14 @@
 			{#if !nav.isAuth}
 				<ul role="list">
 					<li>
-						<a href={nav.hrefs.register} class:selected={nav.isNavSelected(nav.hrefs.register)}
-							>{m.nav_register()}</a
-						>
+						<a href={nav.hrefs.register} class:selected={nav.isNavSelected(nav.hrefs.register)}>
+							{m.nav_register()}
+						</a>
 					</li>
 					<li>
-						<a href={nav.hrefs.login} class:selected={nav.isNavSelected(nav.hrefs.login)}
-							>{m.nav_login()}</a
-						>
+						<a href={nav.hrefs.login} class:selected={nav.isNavSelected(nav.hrefs.login)}>
+							{m.nav_login()}
+						</a>
 					</li>
 				</ul>
 			{/if}

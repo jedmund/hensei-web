@@ -53,9 +53,9 @@
 							{formatScore(event.crewTotalScore)}
 						{/if}
 					</span>
-					<span class="event-status status-{event.status ?? 'unknown'}"
-						>{formatEventStatus(event.status ?? 'unknown', event.startDate)}</span
-					>
+					<span class="event-status status-{event.status ?? 'unknown'}">
+						{formatEventStatus(event.status ?? 'unknown', event.startDate)}
+					</span>
 				</button>
 			</li>
 		{/each}

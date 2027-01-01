@@ -179,9 +179,9 @@
 		</p>
 		<ul>
 			<li>
-				<strong>debugger</strong>: attaches only to tabs open on Granblue Fantasy game domains (<code
-					>game.granbluefantasy.jp</code
-				>, <code>gbf.game.mbga.jp</code> and
+				<strong>debugger</strong>: attaches only to tabs open on Granblue Fantasy game domains (<code>
+					game.granbluefantasy.jp
+				</code>, <code>gbf.game.mbga.jp</code> and
 				<code>steam.granbluefantasy.com</code>) and reads the responses of a fixed list of game
 				endpoints: inventory and collection lists, item details, party decks, crew information,
 				Guild War performance pages, and your profile's support summons. It does not read request
@@ -354,9 +354,9 @@
 			and share analytics with developers in iOS Settings, Apple gives us crash reports and
 			statistics that don't identify you. We use this information only to support and improve the
 			App. See
-			<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer"
-				>Apple's privacy policy</a
-			>.
+			<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">
+				Apple's privacy policy
+			</a>.
 		</p>
 		<h3>Deleting your data</h3>
 		<p>
@@ -418,9 +418,9 @@
 			</li>
 			<li>diagnose errors and improve performance; and</li>
 			<li>
-				comply with legal obligations and enforce our <a href={localizeHref('/about/terms')}
-					>Terms of Service</a
-				>.
+				comply with legal obligations and enforce our <a href={localizeHref('/about/terms')}>
+					Terms of Service
+				</a>.
 			</li>
 		</ul>
 		<p>
@@ -462,17 +462,19 @@
 			<a
 				href="https://developers.google.com/terms/api-services-user-data-policy"
 				target="_blank"
-				rel="noopener noreferrer">Google API Services User Data Policy</a
-			>, including the Limited Use requirements. We do not transfer Google user data to third
+				rel="noopener noreferrer"
+			>
+				Google API Services User Data Policy
+			</a>, including the Limited Use requirements. We do not transfer Google user data to third
 			parties except as needed to provide the Service, comply with law, or as part of a merger or
 			acquisition; we do not use it for advertising; and we do not allow humans to read it except
 			with your consent, for security purposes, or to comply with law.
 		</p>
 		<p>
 			You can disconnect Google at any time in Settings, or revoke access from your
-			<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer"
-				>Google Account permissions</a
-			>.
+			<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+				Google Account permissions
+			</a>.
 		</p>
 	</LegalSection>
 

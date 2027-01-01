@@ -84,14 +84,15 @@
 					<span class="username">{m.crew_unknown()}</span>
 				{/if}
 				{#if member.joinedAt}
-					<span class="joined-date"
-						>{m.crew_joined_date({
+					<span class="joined-date">
+						{m.crew_joined_date({
 							date: formatDate(member.joinedAt)
 						})}{#if member.user?.timezone}&nbsp;&middot;&nbsp;<Tooltip
 								content={getTimezoneTooltip(member.user.timezone)}
-								>{formatTimezoneShort(member.user.timezone)}</Tooltip
-							>{/if}</span
-					>
+							>
+								{formatTimezoneShort(member.user.timezone)}
+							</Tooltip>{/if}
+					</span>
 				{/if}
 			</div>
 		</div>

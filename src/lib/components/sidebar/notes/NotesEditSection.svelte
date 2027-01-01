@@ -173,9 +173,9 @@
 
 	{#if showSyncSwitch}
 		<div class="sync-row">
-			<span class="sync-label"
-				>{m.notes_sync_label_prefix()}<b>{syncItemName}</b>{m.notes_sync_label_suffix()}</span
-			>
+			<span class="sync-label">
+				{m.notes_sync_label_prefix()}<b>{syncItemName}</b>{m.notes_sync_label_suffix()}
+			</span>
 			<Switch
 				checked={notesSynced}
 				element={syncElement}

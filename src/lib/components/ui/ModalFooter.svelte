@@ -45,9 +45,9 @@
 	{/if}
 	<div class="actions">
 		{#if !hideCancel}
-			<Button variant="ghost" onclick={onCancel} disabled={cancelDisabled} size="small"
-				>{m.modal_cancel()}</Button
-			>
+			<Button variant="ghost" onclick={onCancel} disabled={cancelDisabled} size="small">
+				{m.modal_cancel()}
+			</Button>
 		{/if}
 		{@render extra?.()}
 		{#if primaryAction}

@@ -165,9 +165,9 @@
 				</div>
 				<div class="level">
 					<span>{m.label_level()}</span>
-					<span class="level-value" class:pending={visibleStage !== currentStage}
-						>{displayLevel}</span
-					>
+					<span class="level-value" class:pending={visibleStage !== currentStage}>
+						{displayLevel}
+					</span>
 				</div>
 				<div class="stage-controls">
 					<Button

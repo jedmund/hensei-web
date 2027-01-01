@@ -123,12 +123,12 @@
 						{#if selected.raid.releasedAt}
 							<div class="meta">
 								<span class="change">{m.home_item_change_release()}</span>
-								<span class="date"
-									>{formatDateJST(selected.raid.releasedAt, {
+								<span class="date">
+									{formatDateJST(selected.raid.releasedAt, {
 										month: 'short',
 										day: 'numeric'
-									})}</span
-								>
+									})}
+								</span>
 							</div>
 						{/if}
 					</div>

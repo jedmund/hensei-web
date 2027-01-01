@@ -258,12 +258,12 @@
 					</div>
 				</div>
 				{#if impliedBaseRange}
-					<span class="hint"
-						>{m.befoulment_permeation_hint({
+					<span class="hint">
+						{m.befoulment_permeation_hint({
 							min: String(impliedBaseRange.min),
 							max: String(impliedBaseRange.max)
-						})}</span
-					>
+						})}
+					</span>
 				{/if}
 			</div>
 		{/if}

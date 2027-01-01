@@ -81,8 +81,9 @@
 				{#snippet leftAccessory()}
 					<span
 						style="width: 24px; height: 24px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;"
-						>J</span
 					>
+						J
+					</span>
 				{/snippet}
 				John Doe
 			</Button>

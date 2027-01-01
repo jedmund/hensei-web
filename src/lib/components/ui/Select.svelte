@@ -215,9 +215,9 @@
 			{#if selected}
 				{@render swatch(selected)}
 			{/if}
-			<span class="text"
-				>{selected !== undefined ? (selected.triggerLabel ?? selected.label) : placeholder}</span
-			>
+			<span class="text">
+				{selected !== undefined ? (selected.triggerLabel ?? selected.label) : placeholder}
+			</span>
 			<Icon name="chevron-down-small" size={14} class="chevron" />
 		</SelectPrimitive.Trigger>
 

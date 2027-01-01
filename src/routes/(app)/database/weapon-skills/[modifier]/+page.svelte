@@ -294,9 +294,9 @@
 							<strong>{panel.party}</strong>
 							{panel.ok ? 'ok' : ''}
 							{#each panel.mismatches as mismatch (mismatch.label)}
-								<span class="mismatch"
-									>{mismatch.label}: {mismatch.ours ?? '—'} vs {mismatch.expected}</span
-								>
+								<span class="mismatch">
+									{mismatch.label}: {mismatch.ours ?? '—'} vs {mismatch.expected}
+								</span>
 							{/each}
 						</div>
 					{/each}

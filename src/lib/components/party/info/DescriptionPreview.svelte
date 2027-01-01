@@ -46,14 +46,15 @@
 				{preview.text}{#if preview.hasMore || needsReadMore}…&nbsp;<span
 						class="read-more"
 						style:color={element ? `var(--${element}-ghost-text)` : undefined}
-						>{m.description_read_more()}</span
-					>{/if}
+					>
+						{m.description_read_more()}
+					</span>{/if}
 			</p>
 		</div>
 	{:else}
-		<span class="empty-state"
-			>{canEdit ? m.party_write_description() : m.party_no_description()}</span
-		>
+		<span class="empty-state">
+			{canEdit ? m.party_write_description() : m.party_no_description()}
+		</span>
 	{/if}
 	{#if updated}
 		<span class="updated">{updated}</span>

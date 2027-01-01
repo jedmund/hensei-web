@@ -152,8 +152,9 @@
 		<Input variant="contained" placeholder="Contained variant" label="Contained" />
 		<div style="display: flex; gap: 12px; align-items: end;">
 			<div>
-				<span style="font-size: 12px; color: #666; display: block; margin-bottom: 4px;">Number</span
-				>
+				<span style="font-size: 12px; color: #666; display: block; margin-bottom: 4px;">
+					Number
+				</span>
 				<Input variant="number" type="number" value="42" />
 			</div>
 			<div>

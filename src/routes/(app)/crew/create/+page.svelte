@@ -171,9 +171,9 @@
 					{#if errors.description}
 						<span class="field-error">{errors.description}</span>
 					{/if}
-					<span class="field-hint"
-						>{m.crew_description_counter({ length: String(description.length) })}</span
-					>
+					<span class="field-hint">
+						{m.crew_description_counter({ length: String(description.length) })}
+					</span>
 				</div>
 
 				<div class="form-actions">

@@ -66,9 +66,9 @@
 							<img src={iconUrl} alt="" />
 						{/if}
 					</span>
-					<span class="chip-label"
-						>{localizedName({ en: role.nameEn, ja: role.nameJp }) ?? role.nameEn}</span
-					>
+					<span class="chip-label">
+						{localizedName({ en: role.nameEn, ja: role.nameJp }) ?? role.nameEn}
+					</span>
 					<button
 						type="button"
 						class="chip-remove"

@@ -55,20 +55,20 @@
 		style:color={isInsufficient ? 'var(--danger)' : `var(--${elementName}-nav-selected-text)`}
 	>
 		{#if useBoolText && owned}
-			<span
-				>{isOwnCollection
+			<span>
+				{isOwnCollection
 					? m.details_collection_in_your()
-					: m.details_collection_in_other({ owner: sourceUsername ?? '' })}</span
-			>
+					: m.details_collection_in_other({ owner: sourceUsername ?? '' })}
+			</span>
 		{:else if useBoolText}
-			<span
-				>{isOwnCollection
+			<span>
+				{isOwnCollection
 					? m.details_collection_not_in_your()
-					: m.details_collection_not_in_other({ owner: sourceUsername ?? '' })}</span
-			>
+					: m.details_collection_not_in_other({ owner: sourceUsername ?? '' })}
+			</span>
 		{:else if type === 'weapon' && gridCount != null}
-			<span
-				>{isOwnCollection
+			<span>
+				{isOwnCollection
 					? m.details_collection_count_grid_your({
 							count: String(count),
 							gridCount: String(gridCount)
@@ -77,17 +77,17 @@
 							count: String(count),
 							gridCount: String(gridCount),
 							owner: sourceUsername ?? ''
-						})}</span
-			>
+						})}
+			</span>
 		{:else}
-			<span
-				>{isOwnCollection
+			<span>
+				{isOwnCollection
 					? m.details_collection_count_your({ count: String(count) })
 					: m.details_collection_count_other({
 							count: String(count),
 							owner: sourceUsername ?? ''
-						})}</span
-			>
+						})}
+			</span>
 		{/if}
 	</div>
 {/if}

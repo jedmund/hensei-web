@@ -271,8 +271,9 @@
 </section>
 
 {#snippet rich(text: string)}
-	{#each segments(text) as part, i (i)}{#if part.bold}<strong>{part.text}</strong
-			>{:else}{part.text}{/if}{/each}
+	{#each segments(text) as part, i (i)}{#if part.bold}<strong>
+				{part.text}
+			</strong>{:else}{part.text}{/if}{/each}
 {/snippet}
 
 {#snippet changes(title: string, product: ProductChanges)}

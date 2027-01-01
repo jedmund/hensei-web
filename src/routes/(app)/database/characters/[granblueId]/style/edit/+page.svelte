@@ -303,8 +303,10 @@
 				variant="ghost"
 				size="small"
 				leftIcon="chevron-left"
-				href={`/database/characters/${character?.granblueId}/style`}>Back</Button
+				href={`/database/characters/${character?.granblueId}/style`}
 			>
+				Back
+			</Button>
 		{/snippet}
 		{#snippet rightAction()}
 			<Button

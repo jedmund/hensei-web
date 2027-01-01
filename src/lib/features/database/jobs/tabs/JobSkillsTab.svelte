@@ -98,8 +98,10 @@
 					variant="secondary"
 					size="small"
 					fullWidth
-					href={localizeHref(`/database/job-skills/new?job=${job.id}`)}>Add Skill</Button
+					href={localizeHref(`/database/job-skills/new?job=${job.id}`)}
 				>
+					Add Skill
+				</Button>
 			{/if}
 		</div>
 	{:else}
@@ -122,8 +124,10 @@
 					variant="secondary"
 					size="small"
 					fullWidth
-					href={localizeHref(`/database/job-skills/new?job=${job.id}`)}>Add Skill</Button
+					href={localizeHref(`/database/job-skills/new?job=${job.id}`)}
 				>
+					Add Skill
+				</Button>
 			</div>
 		{/if}
 	{/if}

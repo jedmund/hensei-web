@@ -138,9 +138,9 @@
 						</div>
 						<div class="meta">
 							<span class="change">{CHANGE_LABELS[selected.item.change]()}</span>
-							<span class="date"
-								>{formatDateJST(selected.item.latestDate, { month: 'short', day: 'numeric' })}</span
-							>
+							<span class="date">
+								{formatDateJST(selected.item.latestDate, { month: 'short', day: 'numeric' })}
+							</span>
 						</div>
 					</div>
 					{#if parties.length > 0}

@@ -49,8 +49,10 @@
 		{m.about_credits_maintainer_before()}<a
 			href="https://jedmund.com"
 			target="_blank"
-			rel="noreferrer">@jedmund</a
-		>{m.about_credits_maintainer_after()}
+			rel="noreferrer"
+		>
+			@jedmund
+		</a>{m.about_credits_maintainer_after()}
 	</p>
 	<p>{m.about_credits_thanks()}</p>
 	<p>{m.about_credits_special_thanks()}</p>
@@ -73,14 +75,16 @@
 			<a
 				href="https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/index.html"
 				target="_blank"
-				rel="noreferrer">Kamigame</a
+				rel="noreferrer"
 			>
+				Kamigame
+			</a>
 		</li>
 		<li>
 			<img src="{getBasePath()}/app/external/gamewith.png" alt="" width="16" height="16" />
-			<a href="https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/" target="_blank" rel="noreferrer"
-				>Gamewith</a
-			>
+			<a href="https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/" target="_blank" rel="noreferrer">
+				Gamewith
+			</a>
 		</li>
 	</ul>
 </div>

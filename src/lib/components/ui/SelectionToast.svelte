@@ -66,9 +66,9 @@
 			</span>
 		{/if}
 		<p class="message">
-			{#each segments as segment, i (i)}{#if segment.bold}<span class="item-name"
-						>{segment.text}</span
-					>{:else}{segment.text}{/if}{/each}
+			{#each segments as segment, i (i)}{#if segment.bold}<span class="item-name">
+						{segment.text}
+					</span>{:else}{segment.text}{/if}{/each}
 		</p>
 	</div>
 </div>

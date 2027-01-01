@@ -74,9 +74,9 @@
 								onValueChange={(v) => (minCharacters = v)}
 								{element}
 							/>
-							<span class="slider-value"
-								>{m.counter_characters({ count: String(minCharacters) })}</span
-							>
+							<span class="slider-value">
+								{m.counter_characters({ count: String(minCharacters) })}
+							</span>
 						</div>
 					{/snippet}
 				</SettingsRow>

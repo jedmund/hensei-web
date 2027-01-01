@@ -192,8 +192,9 @@
 									>
 										{savingId === row.id ? 'Saving…' : 'Save'}
 									</Button>
-									<Button variant="ghost" size="small" onclick={() => deleteRow(row)}>Delete</Button
-									>
+									<Button variant="ghost" size="small" onclick={() => deleteRow(row)}>
+										Delete
+									</Button>
 								</td>
 							{/if}
 						</tr>
