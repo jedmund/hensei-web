@@ -33,6 +33,11 @@ describe('buildWikiJaUrl', () => {
 		expect(buildWikiJaUrl('武器評価/ガチャ武器', 'weapon')).toBe(base + enc('武器評価/ガチャ武器'))
 	})
 
+	it('leaves a rarity list page unchanged', () => {
+		expect(buildWikiJaUrl('武器SR', 'weapon')).toBe(base + enc('武器SR'))
+		expect(buildWikiJaUrl('召喚石R', 'summon')).toBe(base + enc('召喚石R'))
+	})
+
 	it('keeps an anchor as a fragment', () => {
 		expect(buildWikiJaUrl('武器概要/四象武器#jfce0a20', 'weapon')).toBe(
 			base + enc('武器概要/四象武器') + '#jfce0a20'

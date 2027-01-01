@@ -30,6 +30,9 @@ const WIKI_JA_PATHS = {
 	summon: '召喚石/'
 } as const
 
+// The rarity list pages (e.g. "武器SR", "召喚石R"), linked for items with no page of their own
+const WIKI_JA_LIST_PAGE = /^(?:武器|召喚石)S{0,2}R$/
+
 /**
  * Build Japanese wiki URL from page name
  * Input: "フロレンス (SSR)闇属性バージョン", entityType: "character"
@@ -39,7 +42,8 @@ const WIKI_JA_PATHS = {
  * Output: "https://gbf-wiki.com/?武器/新神気鋭・猫之印+(SSR)"
  *
  * The type prefix is only added to bare titles. A stored title that already
- * contains a path (e.g. "武器/…" or "武器概要/四象武器#jfce0a20") is used as is,
+ * contains a path (e.g. "武器/…" or "武器概要/四象武器#jfce0a20"), or is a
+ * rarity list page (e.g. "武器SR"), is used as is,
  * matching the API's JpWikiDownloader. A "#anchor" stays a URL fragment.
  * (Outputs above are shown decoded; the page name is percent-encoded.)
  */
@@ -55,7 +59,8 @@ export function buildWikiJaUrl(
 	const anchor = hashIndex === -1 ? '' : trimmed.slice(hashIndex + 1).trim()
 	if (!title) return null
 
-	const prefix = entityType && !title.includes('/') ? WIKI_JA_PATHS[entityType] : ''
+	const isBare = !title.includes('/') && !WIKI_JA_LIST_PAGE.test(title)
+	const prefix = entityType && isBare ? WIKI_JA_PATHS[entityType] : ''
 	// PukiWiki takes the page name as the query string, with + for spaces
 	const encoded = encodeURIComponent(prefix + title).replace(/%20/g, '+')
 	const fragment = anchor ? `#${encodeURIComponent(anchor)}` : ''
