@@ -41,10 +41,11 @@
 	import { readJson } from '$lib/features/gacha/api'
 	import { fetchRateUps } from '$lib/features/spark/rateUps'
 	import { fetchPoolOn } from '$lib/features/spark/poolOn'
-	import { byLastDrawn } from '$lib/features/spark/history'
+	import { byLastDrawn, sparkToResume } from '$lib/features/spark/history'
 	import { SPARK_COLUMN_HEADINGS } from '$lib/features/spark/labels'
 	import {
 		addItem,
+		duplicateItem,
 		insertItem,
 		MAX_DRAWS,
 		moveItem,
@@ -52,6 +53,7 @@
 		readSpark,
 		removeItem,
 		resolveSpark,
+		SPARK_COLUMNS,
 		sparkItemCount,
 		toggleSparked,
 		canMarkSparked,
@@ -78,7 +80,8 @@
 	let spark = $state<Spark>(initial)
 	// Whether the pool and season are the player's: picked, or brought by a
 	// link or a saved spark. Until then, the date's banner fills them in.
-	let kindChosen = $state(initial.pool !== null || initial.season !== null)
+	const initialKindChosen = initial.pool !== null || initial.season !== null
+	let kindChosen = $state(initialKindChosen)
 	let items = $state<CatalogueItem[]>([])
 	let loading = $state(true)
 	let failure = $state('')
@@ -264,9 +267,13 @@
 		// The sidebar would cover the board on a phone; there, slots open it
 		if (!window.matchMedia(MOBILE_QUERY).matches) openPicker()
 		const userId = page.data.account?.userId
-		if (userId) void loadSaved(1)
 		// The extension links a spark it's building as ?saved=<id>
 		const openId = page.url.searchParams.get('saved')
+		if (userId) {
+			void loadSaved(1).then(() => {
+				if (!openId) resumeInProgress()
+			})
+		}
 		if (userId && openId) {
 			savedSparkAdapter
 				.get(openId)
@@ -452,6 +459,18 @@
 		editingInProgress = row.inProgress ?? false
 	}
 
+	/** Open on the spark in progress, unless the player has started on something */
+	function resumeInProgress() {
+		const untouched =
+			!savedId &&
+			kindChosen === initialKindChosen &&
+			spark.draws === initial.draws &&
+			spark.date === initial.date &&
+			SPARK_COLUMNS.every((column) => spark[column].join() === initial[column].join())
+		const row = untouched ? sparkToResume(saved, initial) : undefined
+		if (row) loadRow(row)
+	}
+
 	/** Load a saved spark into the maker to change it */
 	function editSaved(row: SavedSpark) {
 		loadRow(row)
@@ -586,14 +605,20 @@
 	{@const key = `${column}:${index}`}
 	{@const toggle = () => (spark = toggleSparked(spark, column, index))}
 	{@const duplicate = () => {
-		// The copy goes to the end of the same column, unsparked
-		const next = insertItem(spark, item.granblue_id, { column, index: spark[column].length })
+		const next = duplicateItem(spark, column, index)
 		if (next === spark) toast.error(m.spark_column_full())
 		else spark = next
 	}}
 	{@const remove = () => (spark = removeItem(spark, column, index))}
 	{@const other = OTHER_COLUMN[column]}
-	{@const moveTo = other ? SPARK_COLUMN_HEADINGS[other]() : undefined}
+	{@const moveLabel =
+		column === 'moons'
+			? m.spark_mark_new()
+			: other
+				? m.spark_move_to({ column: SPARK_COLUMN_HEADINGS[other]() })
+				: undefined}
+	<!-- A character is only new once -->
+	{@const canMove = column !== 'moons' || !spark.characters.includes(item.granblue_id)}
 	{@const move = () => {
 		if (!other) return
 		const next = moveItem(spark, { column, index }, { column: other, index: spark[other].length })
@@ -624,7 +649,8 @@
 						onToggleSparked={toggle}
 						onDuplicate={duplicate}
 						onRemove={remove}
-						{moveTo}
+						{moveLabel}
+						{canMove}
 						onMove={move}
 					/>
 				{/snippet}
@@ -638,7 +664,8 @@
 				onToggleSparked={toggle}
 				onDuplicate={duplicate}
 				onRemove={remove}
-				{moveTo}
+				{moveLabel}
+				{canMove}
 				onMove={move}
 			/>
 		{/snippet}
