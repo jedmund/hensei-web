@@ -97,6 +97,12 @@
 			"facet": false,
 			"list": false,
 			"range": false
+		},
+		"provisional": {
+			"type": "boolean",
+			"facet": false,
+			"list": false,
+			"range": false
 		}
 	},
 	"flags": ["missing_name_jp", "no_auras", "caps_mismatch"],
@@ -206,6 +212,7 @@
 		"wiki_raw": "scalar",
 		"gamewith": "scalar",
 		"kamigame": "scalar",
+		"provisional": "scalar",
 		"nicknames_en": "array",
 		"nicknames_jp": "array",
 		"promotions": "array"

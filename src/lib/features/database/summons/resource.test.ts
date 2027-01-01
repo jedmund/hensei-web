@@ -97,6 +97,7 @@ describe('summons resource: list', () => {
 			[
 				'quality',
 				[
+					'provisional:Provisional',
 					'missing_name_jp:Missing JA name',
 					'no_auras:No auras',
 					"caps_mismatch:Max level doesn't match uncaps"
@@ -249,9 +250,14 @@ const GATED: Record<string, (p: Record<string, unknown>) => boolean> = {
  * - The max level is the stored one: the old page recomputed it from the
  *   uncaps on every load, ignoring the rarity, so saving an R summon set 100.
  *   It now follows the rarity and uncaps only when one of them changes.
+ * - The provisional flag is new (GBF-309), and always sent so it can be switched off.
  */
 function decided(legacy: Record<string, unknown>, summon: Summon & { maxLevel: number }) {
-	const out: Record<string, unknown> = { ...legacy, max_level: summon.maxLevel }
+	const out: Record<string, unknown> = {
+		...legacy,
+		max_level: summon.maxLevel,
+		provisional: false
+	}
 	const blank = (v: unknown) => v === undefined || v === null || v === ''
 	const raw = wire(toPayload(def, fromRecord(def, summon), 'edit'))
 	for (const key of ZERO_WHEN_BLANK) if (out[key] === 0 && raw[key] === null) out[key] = null
@@ -401,7 +407,7 @@ describe('summons resource: forms', () => {
 
 	it('edit the writable fields, with the uncap stars as a preview', () => {
 		expect(keys('edit')).toEqual([
-			['metadata', ['name', 'rarity', 'granblue_id']],
+			['metadata', ['name', 'rarity', 'granblue_id', 'provisional']],
 			['gacha', ['promotions']],
 			['uncap', ['uncap', 'flb', 'ulb', 'transcendence', 'subaura', 'limit']],
 			['details', ['element', 'series']],

@@ -20,6 +20,7 @@ import WeaponUncapCell from '$lib/components/database/cells/WeaponUncapCell.svel
 import SummonAurasTab from '$lib/features/database/summons/tabs/SummonAurasTab.svelte'
 import SummonImagesTab from '$lib/features/database/summons/tabs/SummonImagesTab.svelte'
 import SummonRawDataTab from '$lib/features/database/summons/tabs/SummonRawDataTab.svelte'
+import { provisionalField, provisionalToggle } from '$lib/features/database/provisional'
 import { summonsSection } from '$lib/features/database/summons/section'
 import { defineResource, type EnumOption, type Values } from '$lib/features/database/schema/types'
 import {
@@ -92,6 +93,7 @@ export const summonsResource = defineResource<AdminSummonRow, Summon>({
 				.string()
 				.regex(GRANBLUE_ID, { error: () => m.db_summons_field_granblue_id_invalid() })
 		},
+		provisionalField,
 		// The game's internal number: the full record doesn't carry it, so only
 		// the new page sets it, as before
 		{
@@ -407,6 +409,7 @@ export const summonsResource = defineResource<AdminSummonRow, Summon>({
 				id: 'quality',
 				label: m.db_summons_filter_quality,
 				toggles: [
+					provisionalToggle,
 					{ key: 'missing_name_jp', label: m.db_summons_filter_missing_name_jp },
 					{ key: 'no_auras', label: m.db_summons_filter_no_auras },
 					// Max level not the standard cap for the rarity and uncaps
@@ -429,7 +432,7 @@ export const summonsResource = defineResource<AdminSummonRow, Summon>({
 			{
 				id: 'metadata',
 				title: m.db_summons_section_metadata,
-				fields: ['name', 'rarity', 'granblue_id', 'summon_id']
+				fields: ['name', 'rarity', 'granblue_id', 'provisional', 'summon_id']
 			},
 			{ id: 'gacha', title: m.db_summons_section_gacha, fields: ['promotions'] },
 			{

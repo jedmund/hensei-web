@@ -109,7 +109,10 @@ describe('characters resource: list', () => {
 			['gender', 'multi'],
 			['uncap', ['flb:FLB', 'ulb:ULB', 'transcendence:Transcendence']],
 			['type', ['special:Special', 'style_swap:Style shift']],
-			['quality', ['missing_name_jp:Missing JA name', 'no_skills:No skills']],
+			[
+				'quality',
+				['provisional:Provisional', 'missing_name_jp:Missing JA name', 'no_skills:No skills']
+			],
 			['updated_at', 'recent']
 		])
 		const element = filters.find((f) => f.kind === 'multi' && f.key === 'element')
@@ -317,9 +320,10 @@ const GATED: Record<string, (p: Record<string, unknown>) => boolean> = {
  * - Fields hidden by the uncap or style state aren't sent (the old page sent
  *   them unchanged); the API zeroes the transcendence stage without
  *   transcendence.
+ * - The provisional flag is new (GBF-309), and always sent so it can be switched off.
  */
 function decided(legacy: Record<string, unknown>, character: Character) {
-	const out = { ...legacy }
+	const out: Record<string, unknown> = { ...legacy, provisional: false }
 	const blank = (v: unknown) => v === undefined || v === null || v === ''
 	const raw = wire(toPayload(def, fromRecord(def, character), 'edit'))
 	for (const key of ZERO_WHEN_BLANK) if (out[key] === 0 && raw[key] === null) out[key] = null
@@ -498,7 +502,10 @@ describe('characters resource: forms', () => {
 			fields.map((f) => f.key)
 		])
 		expect(keys).toEqual([
-			['metadata', ['name', 'rarity', 'granblue_id', 'character_id', 'series', 'season']],
+			[
+				'metadata',
+				['name', 'rarity', 'granblue_id', 'provisional', 'character_id', 'series', 'season']
+			],
 			['uncap', ['uncap', 'flb', 'ulb', 'transcendence', 'max_transcendence_stage', 'special']],
 			['appearance', ['gender_variants']],
 			[

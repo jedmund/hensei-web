@@ -2,7 +2,7 @@
 
 <script lang="ts">
 	import { Combobox } from 'bits-ui'
-	import { tick } from 'svelte'
+	import { tick, untrack } from 'svelte'
 	import Icon from '../Icon.svelte'
 	import Button from './Button.svelte'
 	import SearchOptionItem from '$lib/components/search/SearchOptionItem.svelte'
@@ -67,18 +67,21 @@
 	// Track the currently displayed character for the selection display
 	let displayedCharacter = $state<CharacterOption | null>(null)
 
-	// Sync external value changes into combobox and reset internal state
+	// Sync external value changes into combobox and reset internal state. Only
+	// the props are tracked: the effect also writes displayedCharacter, so
+	// tracking its own reads of it would run it forever.
 	$effect(() => {
-		selectedRowId = rowIdForValue(value, displayedCharacter, initialCharacter)
-
-		if (!value) {
-			displayedCharacter = null
-		} else if (initialCharacter && initialCharacter.granblueId === value) {
-			query = initialCharacter.label
-			displayedCharacter = initialCharacter
-		} else if (displayedCharacter?.granblueId !== value) {
-			displayedCharacter = null
-		}
+		const current = value
+		const initial = initialCharacter
+		untrack(() => {
+			if (initial && initial.granblueId === current) {
+				query = initial.label
+				displayedCharacter = initial
+			} else if (displayedCharacter?.granblueId !== current) {
+				displayedCharacter = null
+			}
+			selectedRowId = rowIdForValue(current, displayedCharacter, initial)
+		})
 	})
 
 	// A prefilled query (used by Batch Import) should behave like typed search text,

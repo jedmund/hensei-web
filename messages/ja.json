@@ -2882,6 +2882,8 @@
 	"nav_new_awakening": "Awakening",
 	"db_field_name_en": "Name (EN)",
 	"db_field_name_ja": "Name (JA)",
+	"db_field_provisional": "仮登録",
+	"db_hint_provisional": "ゲームから自動で追加されました。内容を確認したらオフにしてください。",
 	"db_field_slug": "Slug",
 	"db_field_slug_placeholder": "url-friendly-slug",
 	"db_field_slug_invalid": "Use lowercase letters and numbers, joined by single hyphens",
