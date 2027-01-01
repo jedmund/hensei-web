@@ -58,25 +58,35 @@ describe('buildWikiJaUrl', () => {
 	})
 })
 
-describe('buildKamigameUrl for events', () => {
-	const path = (p: string) => p.split('/').map(encodeURIComponent).join('/')
+describe('buildKamigameUrl', () => {
+	const url = (p: string) =>
+		`https://kamigame.jp/${p.split('/').map(encodeURIComponent).join('/')}.html`
 
-	it('keeps the folder of an event page and adds .html', () => {
-		expect(buildKamigameUrl('イベント/天上劇団もぐら座/index', 'event')).toBe(
-			`https://kamigame.jp${path('/グラブル/イベント/天上劇団もぐら座/index')}.html`
+	it('links named pages, keeping the slashes', () => {
+		expect(buildKamigameUrl('キャラクター/SSRネハン')).toBe(
+			'https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC/SSR%E3%83%8D%E3%83%8F%E3%83%B3.html'
 		)
-		expect(buildKamigameUrl(' イベント/決戦！星の古戦場/勲章 ', 'event')).toBe(
-			`https://kamigame.jp${path('/グラブル/イベント/決戦！星の古戦場/勲章')}.html`
-		)
-		// Exo Crucible pages sit under 神滅戦, not イベント
-		expect(buildKamigameUrl('神滅戦/エクスディアボロス_index', 'event')).toBe(
-			`https://kamigame.jp${path('/グラブル/神滅戦/エクスディアボロス_index')}.html`
+		expect(buildKamigameUrl('召喚石/SSR/アグニス')).toBe(url('グラブル/召喚石/SSR/アグニス'))
+		expect(buildKamigameUrl(' イベント/決戦！星の古戦場/勲章 ')).toBe(
+			url('グラブル/イベント/決戦！星の古戦場/勲章')
 		)
 	})
 
+	it('links pages that only have an ID', () => {
+		expect(buildKamigameUrl('page/455039737711842824')).toBe(
+			'https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/page/455039737711842824.html'
+		)
+	})
+
+	it('uses a pasted URL as is', () => {
+		const pasted =
+			'https://kamigame.jp/%E3%82%B0%E3%83%A9%E3%83%96%E3%83%AB/page/455039737711842824.html'
+		expect(buildKamigameUrl(pasted)).toBe(pasted)
+	})
+
 	it('builds nothing from a blank path', () => {
-		expect(buildKamigameUrl('', 'event')).toBeNull()
-		expect(buildKamigameUrl(null, 'event')).toBeNull()
+		expect(buildKamigameUrl('')).toBeNull()
+		expect(buildKamigameUrl(null)).toBeNull()
 	})
 })
 

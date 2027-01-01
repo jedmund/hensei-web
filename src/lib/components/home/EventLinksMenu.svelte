@@ -17,7 +17,7 @@
 		[
 			{ label: 'gbf.wiki', href: buildWikiEnUrl(event.wikiEn) },
 			{ label: 'GameWith', href: buildGamewithUrl(event.gamewith) },
-			{ label: 'Kamigame', href: buildKamigameUrl(event.kamigame, 'event') }
+			{ label: 'Kamigame', href: buildKamigameUrl(event.kamigame) }
 		].filter((link): link is { label: string; href: string } => !!link.href)
 	)
 </script>

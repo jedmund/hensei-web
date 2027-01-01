@@ -33,7 +33,7 @@
 		const wikiEn = buildWikiEnUrl(itemData.wiki?.en)
 		const wikiJa = buildWikiJaUrl(itemData.wiki?.ja, type)
 		const gamewith = buildGamewithUrl(itemData.gamewith)
-		const kamigame = buildKamigameUrl(itemData.kamigame, type, itemData.rarity)
+		const kamigame = buildKamigameUrl(itemData.kamigame)
 
 		const chips: Record<LinkChip['key'], LinkChip | null> = {
 			wiki_en: wikiEn ? { key: 'wiki_en', label: m.details_link_wiki_en(), href: wikiEn } : null,

@@ -77,8 +77,6 @@
 		if (nameJp) {
 			// Auto-generate wikiJa: "Name (JP) (SSR)"
 			formData.wikiJa = `${nameJp} (${getRarityPrefix(rarity)})`
-			// Auto-generate kamigame: "SSRName (JP)" for summons
-			formData.kamigame = `${getRarityPrefix(rarity)}${nameJp}`
 		}
 	})
 
@@ -512,10 +510,10 @@
 							bind:value={formDataByPage[selectedWikiPage!]!.kamigame}
 							editable={true}
 							type="text"
-							placeholder="Slug (e.g., SSR/アグニス)"
+							placeholder="Page URL, or the path after /グラブル/"
 							width="480px"
 							hasLinkButton={true}
-							linkUrl={buildKamigameUrl(formData.kamigame, 'summon')}
+							linkUrl={buildKamigameUrl(formData.kamigame)}
 						/>
 					</DetailsContainer>
 				</section>

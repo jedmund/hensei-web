@@ -416,10 +416,10 @@
 						bind:value={editData.kamigame}
 						editable={true}
 						type="text"
-						placeholder="Slug (e.g., SSR闇フロレンス)"
+						placeholder="Page URL, or the path after /グラブル/"
 						width="480px"
 						hasLinkButton={true}
-						linkUrl={buildKamigameUrl(editData.kamigame, 'character')}
+						linkUrl={buildKamigameUrl(editData.kamigame)}
 					/>
 				</DetailsContainer>
 			</section>

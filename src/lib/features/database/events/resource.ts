@@ -176,7 +176,7 @@ export const eventsResource = defineResource<AdminEventRow, GameEvent>({
 			key: 'kamigame',
 			kind: 'link',
 			label: m.db_events_field_kamigame,
-			href: (v) => buildKamigameUrl(v, 'event'),
+			href: (v) => buildKamigameUrl(v),
 			form: { placeholder: m.db_events_hint_kamigame, width: '480px' }
 		},
 		// Linked raids, in order: picked with the raid pane

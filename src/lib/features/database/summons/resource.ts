@@ -323,7 +323,7 @@ export const summonsResource = defineResource<AdminSummonRow, Summon>({
 			key: 'kamigame',
 			kind: 'link',
 			label: m.db_summons_field_kamigame,
-			href: (v) => buildKamigameUrl(v, 'summon'),
+			href: (v) => buildKamigameUrl(v),
 			form: { placeholder: m.db_summons_hint_kamigame, width: '480px' }
 		},
 		// List only
