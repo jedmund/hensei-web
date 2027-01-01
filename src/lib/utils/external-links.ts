@@ -7,21 +7,9 @@
 const WIKI_EN_BASE = 'https://gbf.wiki'
 const WIKI_JA_BASE = 'https://gbf-wiki.com'
 const GAMEWITH_BASE = 'https://xn--bck3aza1a2if6kra4ee0hf.gamewith.jp/article/show'
-const KAMIGAME_BASE = 'https://kamigame.jp'
-
-// Kamigame paths by entity type
-const KAMIGAME_PATHS = {
-	character: '/グラブル/キャラクター',
-	weapon: '/グラブル/武器',
-	summon: '/グラブル/召喚石',
-	// Events sit under their own folders (イベント, 神滅戦, ...), so the stored path
-	// carries the folder
-	event: '/グラブル'
-} as const
+const KAMIGAME_BASE = 'https://kamigame.jp/グラブル'
 
 export type EntityType = 'character' | 'weapon' | 'summon'
-/** What a Kamigame link can point at: units, and events */
-export type KamigameType = EntityType | 'event'
 
 /**
  * Build English wiki URL from page name
@@ -87,58 +75,20 @@ export function buildGamewithUrl(articleId: string | number | undefined | null):
 }
 
 /**
- * Build Kamigame URL from slug and entity type
+ * Build Kamigame URL from the stored path: everything under グラブル, without .html.
+ * Older pages are named, newer ones only have an ID. Mirrors Granblue::KamigamePath in
+ * hensei-api, which turns a pasted URL into its path on save; one still in a form
+ * field is used as is.
  *
- * Character input: "SSR水着リッチ"
- * Character output: "https://kamigame.jp/グラブル/キャラクター/SSR水着リッチ.html"
- *
- * Weapon input: "ブラインド・アンド・ストレイン", rarity: 3 (SSR)
- * Weapon output: "https://kamigame.jp/グラブル/武器/SSR/ブラインド・アンド・ストレイン.html"
- *
- * Summon input: "SSR/アグニス"
- * Summon output: "https://kamigame.jp/グラブル/召喚石/SSR/アグニス.html"
- *
- * Event input: "イベント/天上劇団もぐら座/index" (the path under グラブル, without .html)
- * Event output: "https://kamigame.jp/グラブル/イベント/天上劇団もぐら座/index.html"
+ * Input: "キャラクター/SSRネハン", "武器/SSR/リンネ", "page/455039737711842824"
+ * Output: "https://kamigame.jp/グラブル/キャラクター/SSRネハン.html"
+ * (Output shown decoded; each path segment is percent-encoded.)
  */
-export function buildKamigameUrl(
-	slug: string | undefined | null,
-	entityType: KamigameType,
-	rarity?: number
-): string | null {
-	if (!slug?.trim()) return null
-
-	const basePath = KAMIGAME_PATHS[entityType]
-
-	if (entityType === 'event') {
-		// Event pages sit in folders (<event>/index.html), so the slashes stay
-		return `${KAMIGAME_BASE}${encodeURIPath(basePath)}/${encodeURIPath(slug.trim())}.html`
-	}
-
-	if (entityType === 'weapon' && rarity !== undefined) {
-		// Weapons: rarity is a separate path segment
-		const rarityPrefix = getRarityPrefix(rarity)
-		const encodedPath = encodeURIPath(basePath)
-		const encodedSlug = encodeURIComponent(slug.trim())
-		return `${KAMIGAME_BASE}${encodedPath}/${rarityPrefix}/${encodedSlug}.html`
-	}
-
-	// Characters and summons: value includes rarity info
-	const encodedPath = encodeURIPath(basePath)
-	const encodedSlug = encodeURIComponent(slug.trim())
-	return `${KAMIGAME_BASE}${encodedPath}/${encodedSlug}.html`
-}
-
-/**
- * Map rarity enum to string prefix
- */
-function getRarityPrefix(rarity: number): string {
-	const rarityMap: Record<number, string> = {
-		3: 'SSR',
-		2: 'SR',
-		1: 'R'
-	}
-	return rarityMap[rarity] || 'SSR'
+export function buildKamigameUrl(path: string | undefined | null): string | null {
+	const trimmed = path?.trim()
+	if (!trimmed) return null
+	if (trimmed.startsWith('https://kamigame.jp/')) return trimmed
+	return `${encodeURI(KAMIGAME_BASE)}/${encodeURIPath(trimmed)}.html`
 }
 
 /**

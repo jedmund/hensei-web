@@ -95,8 +95,6 @@
 		if (nameJp) {
 			// Auto-generate wikiJa: "Name (JP) (SSR)"
 			formData.wikiJa = `${nameJp} (${getRarityPrefix(rarity)})`
-			// Auto-generate kamigame: "Name (JP)" for characters (no rarity prefix)
-			formData.kamigame = nameJp
 		}
 	})
 
@@ -583,10 +581,10 @@
 							bind:value={formDataByPage[selectedWikiPage!]!.kamigame}
 							editable={true}
 							type="text"
-							placeholder="Slug (e.g., SSR闇フロレンス)"
+							placeholder="Page URL, or the path after /グラブル/"
 							width="480px"
 							hasLinkButton={true}
-							linkUrl={buildKamigameUrl(formData.kamigame, 'character')}
+							linkUrl={buildKamigameUrl(formData.kamigame)}
 						/>
 					</DetailsContainer>
 

@@ -498,7 +498,7 @@ export const charactersResource = defineResource<AdminCharacterRow, Character>({
 			key: 'kamigame',
 			kind: 'link',
 			label: m.db_characters_field_kamigame,
-			href: (v) => buildKamigameUrl(v, 'character'),
+			href: (v) => buildKamigameUrl(v),
 			form: { placeholder: m.db_characters_hint_kamigame, width: '480px' }
 		},
 		// The other units sharing its character ID; the section loads them

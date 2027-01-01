@@ -92,8 +92,6 @@
 		if (nameJp) {
 			// Auto-generate wikiJa: "Name (JP) (SSR)"
 			formData.wikiJa = `${nameJp} (${getRarityPrefix(rarity)})`
-			// Auto-generate kamigame: "SSRName (JP)" for weapons
-			formData.kamigame = `${getRarityPrefix(rarity)}${nameJp}`
 		}
 	})
 
@@ -548,10 +546,10 @@
 							bind:value={formDataByPage[selectedWikiPage!]!.kamigame}
 							editable={true}
 							type="text"
-							placeholder="Japanese name (e.g., 神刃エクス・アシャワン)"
+							placeholder="Page URL, or the path after /グラブル/"
 							width="480px"
 							hasLinkButton={true}
-							linkUrl={buildKamigameUrl(formData.kamigame, 'weapon', formData.rarity)}
+							linkUrl={buildKamigameUrl(formData.kamigame)}
 						/>
 					</DetailsContainer>
 				</section>

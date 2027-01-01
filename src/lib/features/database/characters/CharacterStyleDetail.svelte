@@ -265,7 +265,7 @@
 					<DetailItem label="Kamigame">
 						{#if character.kamigame}
 							<Button
-								href={buildKamigameUrl(character.kamigame, 'character') ?? undefined}
+								href={buildKamigameUrl(character.kamigame) ?? undefined}
 								target="_blank"
 								variant="element-ghost"
 								element={elementName}

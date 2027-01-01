@@ -487,7 +487,7 @@ export const weaponsResource = defineResource<AdminWeaponRow, Weapon>({
 			key: 'kamigame',
 			kind: 'link',
 			label: m.details_link_kamigame,
-			href: (v, values) => buildKamigameUrl(v, 'weapon', values.rarity as number | undefined),
+			href: (v) => buildKamigameUrl(v),
 			form: { placeholder: m.db_weapons_hint_kamigame, width: '480px' }
 		},
 		// List only
