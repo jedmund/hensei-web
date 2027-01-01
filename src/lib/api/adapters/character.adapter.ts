@@ -26,6 +26,8 @@ import type { CharacterSkill, CharacterSkillLink } from '$lib/types/api/entities
 export interface Character {
 	id: string
 	granblueId: string
+	/** Added from the game by the gacha import, not yet checked by an editor */
+	provisional?: boolean
 	characterId?: number[]
 	name: {
 		en?: string
@@ -124,6 +126,7 @@ export interface Character {
  */
 export interface CreateCharacterPayload {
 	granblue_id: string
+	provisional?: boolean
 	name_en: string
 	name_jp?: string
 	character_id?: number[] // Array for dual/trio units

@@ -28,6 +28,8 @@ import type { SummonAura, WeaponSkill } from '$lib/types/api/entities'
 export interface Weapon {
 	id: string
 	granblueId: string
+	/** Added from the game by the gacha import, not yet checked by an editor */
+	provisional?: boolean
 	name: {
 		en?: string
 		ja?: string
@@ -156,6 +158,7 @@ export interface WeaponKeyQueryParams {
  */
 export interface CreateWeaponPayload {
 	granblue_id: string
+	provisional?: boolean
 	name_en: string
 	name_jp?: string
 	rarity?: number

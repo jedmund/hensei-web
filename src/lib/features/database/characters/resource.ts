@@ -23,6 +23,7 @@ import CharacterUncapCell from '$lib/components/database/cells/CharacterUncapCel
 import CharacterImagesTab from '$lib/features/database/characters/tabs/CharacterImagesTab.svelte'
 import CharacterRawDataTab from '$lib/features/database/characters/tabs/CharacterRawDataTab.svelte'
 import CharacterSkillsTab from '$lib/features/database/characters/tabs/CharacterSkillsTab.svelte'
+import { provisionalField, provisionalToggle } from '$lib/features/database/provisional'
 import { charactersSection } from '$lib/features/database/characters/section'
 import { defineResource, type EnumOption, type Values } from '$lib/features/database/schema/types'
 import { CHARACTER_SEASON_NAMES, PROMOTION_NAMES } from '$lib/types/enums'
@@ -126,6 +127,7 @@ export const charactersResource = defineResource<AdminCharacterRow, Character>({
 				.string()
 				.regex(GRANBLUE_ID, { error: () => m.db_characters_field_granblue_id_invalid() })
 		},
+		provisionalField,
 		{
 			key: 'character_id',
 			kind: 'numberList',
@@ -597,6 +599,7 @@ export const charactersResource = defineResource<AdminCharacterRow, Character>({
 				id: 'quality',
 				label: m.db_characters_filter_quality,
 				toggles: [
+					provisionalToggle,
 					{ key: 'missing_name_jp', label: m.db_characters_filter_missing_name_jp },
 					{ key: 'no_skills', label: m.db_characters_filter_no_skills }
 				]
@@ -623,6 +626,7 @@ export const charactersResource = defineResource<AdminCharacterRow, Character>({
 					'name',
 					'rarity',
 					'granblue_id',
+					'provisional',
 					'character_id',
 					'recruited_by',
 					'promotions',

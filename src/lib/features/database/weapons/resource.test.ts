@@ -307,6 +307,7 @@ const EXPECTED_FILTERS = [
 		id: 'quality',
 		label: 'Data quality',
 		toggles: [
+			toggle('provisional', 'Provisional'),
 			toggle('missing_name_jp', 'Missing JA name'),
 			toggle('no_skills', 'No skills'),
 			toggle('caps_mismatch', "Caps don't match uncaps")
@@ -608,9 +609,16 @@ function storedCaps(weapon: Weapon) {
 	return { max_level: weapon.maxLevel || 100, max_skill_level: weapon.maxSkillLevel || 10 }
 }
 
-/** The edit page's payload for a weapon, with the decided changes */
+/**
+ * The edit page's payload for a weapon, with the decided changes. The
+ * provisional flag is new (GBF-309), and always sent so it can be switched off
+ */
 function expectedEdit(weapon: Weapon) {
-	return { ...decided(wire(legacyEditPayload(legacyEditData(weapon)))), ...storedCaps(weapon) }
+	return {
+		...decided(wire(legacyEditPayload(legacyEditData(weapon)))),
+		...storedCaps(weapon),
+		provisional: false
+	}
 }
 
 const seriesRef = {
@@ -691,9 +699,10 @@ describe('weapons resource: edit payload parity', () => {
 	it('matches the edit page for a fully filled weapon', () => {
 		expect(wire(schemaEditPayload(fullWeapon))).toEqual(expectedEdit(fullWeapon))
 		// Nothing filled in is affected by the decided changes; the old page had
-		// no collab field
+		// no collab or provisional field
 		expect(expectedEdit(fullWeapon)).toEqual({
 			...wire(legacyEditPayload(legacyEditData(fullWeapon))),
+			provisional: false,
 			collab_event_id: null
 		})
 	})
