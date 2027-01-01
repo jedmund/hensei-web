@@ -41,6 +41,7 @@
 	import { readJson } from '$lib/features/gacha/api'
 	import { fetchRateUps } from '$lib/features/spark/rateUps'
 	import { fetchPoolOn } from '$lib/features/spark/poolOn'
+	import { byLastDrawn } from '$lib/features/spark/history'
 	import { SPARK_COLUMN_HEADINGS } from '$lib/features/spark/labels'
 	import {
 		addItem,
@@ -361,12 +362,6 @@
 	/** Saved sparks load 15 at a time as the list scrolls */
 	const SAVED_PER_PAGE = 15
 
-	// Sparks still being drawn first, then newest spark date first, as the API lists them
-	const bySparkDate = (a: SavedSpark, b: SavedSpark) =>
-		Number(b.inProgress ?? false) - Number(a.inProgress ?? false) ||
-		b.sparkDate.localeCompare(a.sparkDate) ||
-		b.createdAt.localeCompare(a.createdAt)
-
 	async function loadSaved(pageNumber: number) {
 		loadingSaved = true
 		try {
@@ -401,7 +396,7 @@
 			savedId = row.id
 			loadedSpark = spark
 			savedLockVersion = row.lockVersion
-			saved = [row, ...saved.filter((entry) => entry.id !== row.id)].sort(bySparkDate)
+			saved = [row, ...saved.filter((entry) => entry.id !== row.id)].sort(byLastDrawn)
 			await addNewCharacters()
 		} catch (error) {
 			// Adapters throw plain AdapterError objects, so the status tells them
@@ -466,7 +461,7 @@
 
 	/** Keep a fetched row in the list, and in the dialog if it's open there */
 	function replaceRow(row: SavedSpark) {
-		saved = saved.map((entry) => (entry.id === row.id ? row : entry))
+		saved = saved.map((entry) => (entry.id === row.id ? row : entry)).sort(byLastDrawn)
 		if (viewing?.id === row.id) viewing = row
 	}
 
@@ -590,6 +585,12 @@
 {#snippet tile({ column, index, item, sparked, art }: SparkBoardTile)}
 	{@const key = `${column}:${index}`}
 	{@const toggle = () => (spark = toggleSparked(spark, column, index))}
+	{@const duplicate = () => {
+		// The copy goes to the end of the same column, unsparked
+		const next = insertItem(spark, item.granblue_id, { column, index: spark[column].length })
+		if (next === spark) toast.error(m.spark_column_full())
+		else spark = next
+	}}
 	{@const remove = () => (spark = removeItem(spark, column, index))}
 	{@const other = OTHER_COLUMN[column]}
 	{@const moveTo = other ? SPARK_COLUMN_HEADINGS[other]() : undefined}
@@ -621,6 +622,7 @@
 						{sparked}
 						canMark={canMarkSparked(spark)}
 						onToggleSparked={toggle}
+						onDuplicate={duplicate}
 						onRemove={remove}
 						{moveTo}
 						onMove={move}
@@ -634,6 +636,7 @@
 				{sparked}
 				canMark={canMarkSparked(spark)}
 				onToggleSparked={toggle}
+				onDuplicate={duplicate}
 				onRemove={remove}
 				{moveTo}
 				onMove={move}

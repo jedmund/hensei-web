@@ -6,7 +6,7 @@
 	import { localizeHref } from '$lib/paraglide/runtime.js'
 
 	// Bump this whenever the policy changes in a way users should know about.
-	const EFFECTIVE_DATE = '2026-12-29'
+	const EFFECTIVE_DATE = '2026-12-31'
 	const CONTACT = 'privacy@granblue.team'
 </script>
 
@@ -116,7 +116,10 @@
 			</li>
 			<li>
 				<strong>Extension version:</strong> when the Extension talks to our API, we record which version
-				you're running so we can tell you about updates.
+				you're running, whether it came from the Chrome Web Store, and when we first and last saw it,
+				so we can tell you about updates and help when something goes wrong. We delete a version from
+				this history once we haven't seen it for 30 days, and keep only the most recent one with your
+				account.
 			</li>
 			<li>
 				<strong>Last activity:</strong> while you're signed in, we record when you last used the Service,

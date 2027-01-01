@@ -6,14 +6,13 @@
 	import PageMeta from '$lib/components/PageMeta.svelte'
 	import Button from '$lib/components/ui/Button.svelte'
 	import { m } from '$lib/paraglide/messages'
+	import { CHROME_STORE_URL } from '$lib/extensionStore'
 	import { getImageBaseUrl } from '$lib/api/adapters/config'
 	import { getLocale } from '$lib/paraglide/runtime.js'
 	import chromeLogo from '$src/assets/logos/chrome.svg'
 
 	let { data }: { data: PageData } = $props()
 
-	const CHROME_STORE_URL =
-		'https://chromewebstore.google.com/detail/granblueteam/cfgjckcpmohlnfcjnmeijffkghhfkbfn'
 	const GITHUB_DOWNLOAD_URL =
 		'https://github.com/jedmund/hensei-extractor/releases/latest/download/granblue-team-extension.zip'
 

@@ -18,6 +18,7 @@ import WeaponUncapIndicator from '$lib/features/database/weapons/detail/WeaponUn
 import KeySlotMinUncaps from '$lib/features/database/weapon-series/detail/KeySlotMinUncaps.svelte'
 import StickerImages from '$lib/features/database/stickers/detail/StickerImages.svelte'
 import UserRole from '$lib/features/database/users/detail/UserRole.svelte'
+import UserExtensionVersions from '$lib/features/database/users/detail/UserExtensionVersions.svelte'
 import UserHistory from '$lib/features/database/users/detail/UserHistory.svelte'
 import type { ComponentName } from './types'
 
@@ -38,5 +39,6 @@ export const DETAIL_COMPONENTS: Record<ComponentName, Component<{ record: any }>
 	stickerImages: StickerImages,
 	keySlotMinUncaps: KeySlotMinUncaps,
 	userRole: UserRole,
+	userExtensionVersions: UserExtensionVersions,
 	userHistory: UserHistory
 }

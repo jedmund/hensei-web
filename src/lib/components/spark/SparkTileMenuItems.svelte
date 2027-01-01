@@ -10,13 +10,15 @@
 		/** Whether the draws allow another sparked item (one per 300) */
 		canMark: boolean
 		onToggleSparked: () => void
+		onDuplicate: () => void
 		onRemove: () => void
 		/** The other column it can go to (new characters or gold moons), if any */
 		moveTo?: string | undefined
 		onMove?: () => void
 	}
 
-	let { variant, sparked, canMark, onToggleSparked, onRemove, moveTo, onMove }: Props = $props()
+	let { variant, sparked, canMark, onToggleSparked, onDuplicate, onRemove, moveTo, onMove }: Props =
+		$props()
 
 	const Item = $derived(variant === 'context' ? ContextMenu.Item : DropdownMenu.Item)
 	const itemClass = $derived(variant === 'context' ? 'context-menu-item' : 'dropdown-menu-item')
@@ -24,6 +26,9 @@
 
 <Item class={itemClass} disabled={!sparked && !canMark} onSelect={onToggleSparked}>
 	{sparked ? m.spark_unmark_sparked() : m.spark_mark_sparked()}
+</Item>
+<Item class={itemClass} onSelect={onDuplicate}>
+	{m.spark_duplicate()}
 </Item>
 {#if moveTo && onMove}
 	<!-- Moves without dragging, which touch screens don't have -->

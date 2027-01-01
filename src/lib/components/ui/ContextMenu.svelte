@@ -135,8 +135,8 @@
 	}
 
 	:global(.context-menu) {
-		background: var(--app-bg, white);
-		border: 1px solid var(--border-color, #ddd);
+		background: var(--menu-bg);
+		border: 1px solid var(--border-subtle);
 		border-radius: $card-corner;
 		box-shadow: var(--shadow-md);
 		padding: $unit-half;
@@ -194,8 +194,8 @@
 
 	// Dropdown menu styles (same as context menu)
 	:global(.dropdown-menu) {
-		background: var(--app-bg, white);
-		border: 1px solid var(--border-color, #ddd);
+		background: var(--menu-bg);
+		border: 1px solid var(--border-subtle);
 		border-radius: $card-corner;
 		box-shadow: var(--shadow-md);
 		padding: $unit-half;
