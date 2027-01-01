@@ -85,6 +85,12 @@ export const COLLAB_POOL = 'collab'
 
 const CLASSIC = new Set([Promotion.Classic, Promotion.ClassicII, Promotion.ClassicIII])
 
+/** Whether a pool is one of the Classic ones, which run all year */
+export function isClassicPool(pool: string | null | undefined): boolean {
+	const entry = findPromotion(SPARK_POOLS, pool)
+	return !!entry && CLASSIC.has(entry.promotion)
+}
+
 /** The day each Classic pool opened (YYYY-MM-DD, as spark dates are) */
 export const CLASSIC_OPENED: Partial<Record<Promotion, string>> = {
 	[Promotion.Classic]: '2022-03-10',

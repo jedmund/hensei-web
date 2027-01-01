@@ -63,6 +63,24 @@ describe('sparkToResume', () => {
 		expect(sparkToResume(rows, blank)?.id).toBe('latest')
 	})
 
+	it.each(['classic', 'classic_ii', 'classic_iii'])('skips %s on a plain visit', (pool) => {
+		const classic = { ...row('classic', true), pool }
+		expect(sparkToResume([classic], blank)).toBeUndefined()
+		expect(sparkToResume([classic, row('gala', true)], blank)?.id).toBe('gala')
+	})
+
+	it('keeps a Classic spark the player opened after a reload', () => {
+		const classic = { ...row('classic', true), pool: 'classic' }
+		const reloaded = {
+			...blank,
+			characters: ['1040000100'],
+			draws: 40,
+			date: '2026-12-30',
+			pool: 'classic'
+		}
+		expect(sparkToResume([row('gala', true), classic], reloaded)?.id).toBe('classic')
+	})
+
 	it('takes nothing when every banner has ended', () => {
 		expect(sparkToResume([row('ended', false)], blank)).toBeUndefined()
 	})
